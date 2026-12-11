@@ -3,86 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Beanza 的学术主页。关注服装版型生成、计算机视觉与服装仿真，收录研究实践、公开作品和课程作业。">
-  <meta name="color-scheme" content="light">
-  <title>Beanza · 学术主页</title>
+  <meta name="description" content="Beanza 的学术主页，关注服装版型生成、计算机视觉与服装仿真。">
+  <title>Beanza</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./academic.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到正文</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="wordmark" href="./">Beanza</a>
-      <nav aria-label="主导航">
-        <a href="./" aria-current="page">主页</a>
-        <a href="./projects.html">项目</a>
-        <a href="https://github.com/Beanza">GitHub</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="shell home-main" id="main">
-    <section class="intro" aria-labelledby="intro-title">
-      <div class="intro-copy">
-        <h1 id="intro-title">Beanza</h1>
-        <p class="intro-field">服装版型生成 · 计算机视觉</p>
-        <p>我关注如何从服装照片和设计图中恢复二维纸样。除了预测裁片轮廓，我也关注裁片之间怎么缝合，以及缝合后的三维服装能否与输入设计对应。</p>
-        <p>我的实践涉及生成方法的复现、纸样几何分析和服装仿真，也包括面向服装文化的交互作品。</p>
-        <div class="link-row">
-          <a href="./projects.html">浏览项目与课程作业 <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/Beanza">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
+  <main class="academic">
+    <section class="academic-intro" aria-labelledby="name">
+      <div>
+        <h1 id="name">Beanza</h1>
+        <p>我的研究兴趣是服装版型生成与计算机视觉。我关注如何从服装照片或设计图恢复二维纸样，包括裁片轮廓、裁片之间的缝合关系，以及缝合后的三维服装与输入设计是否对应。</p>
+        <p>近期我在做纸样几何分析、生成方法复现和服装仿真，重点关注局部修版与验证。我的项目还包括服装文化交互作品和计算机视觉课程实验。</p>
+        <nav class="academic-links" aria-label="个人链接">
+          <a href="./projects.html">Projects</a>
+          <span aria-hidden="true">/</span>
+          <a href="https://github.com/Beanza">GitHub</a>
+        </nav>
       </div>
-      <figure class="study-plate">
-        <img src="./pattern-study.webp" width="700" height="680" alt="上衣前片和袖片的制版示意，标有缝份、纱向线和对位记号">
-        <figcaption>上衣前片与袖片 · 制版示意</figcaption>
-      </figure>
+      <a class="academic-portrait" href="https://github.com/Beanza" aria-label="Beanza 的 GitHub 个人资料">
+        <img src="https://avatars.githubusercontent.com/u/53388018?v=4&amp;s=440" width="220" height="220" alt="Beanza 的 GitHub 头像">
+      </a>
     </section>
 
-    <section class="home-section" aria-labelledby="research-title">
-      <h2 id="research-title">研究兴趣</h2>
-      <dl class="interest-list">
-        <div>
-          <dt>图像到二维纸样</dt>
-          <dd>从服装照片或设计图推断裁片形状和缝合关系，比较不同纸样表示对推断与编辑的影响。</dd>
-        </div>
-        <div>
-          <dt>局部诊断与修版</dt>
-          <dd>检查裁片轮廓、缝边配对与长度，探索用可解释的几何约束定位和修复局部问题。</dd>
-        </div>
-        <div>
-          <dt>服装仿真与验证</dt>
-          <dd>把二维纸样还原成三维成衣，结合仿真观察合体、碰撞和局部受力。</dd>
-        </div>
-      </dl>
+    <section class="academic-section" aria-labelledby="news">
+      <h2 id="news">News</h2>
+      <ul>
+        <li><time datetime="2026-12">[12/2026]</time> <a href="https://beanza.github.io/yizhuang-game/">《衣庄：西草市》</a> 网页版开放试玩。</li>
+      </ul>
     </section>
 
-    <section class="home-section" aria-labelledby="selected-title">
-      <div class="section-heading">
-        <h2 id="selected-title">公开作品</h2>
-        <a href="./projects.html">全部项目 <span aria-hidden="true">→</span></a>
-      </div>
-      <article class="selected-project">
-        <a href="./projects.html#yizhuang" aria-label="查看《衣庄：西草市》项目介绍" class="selected-image">
-          <img src="./yizhuang.webp" width="1672" height="941" alt="《衣庄：西草市》开场画面" loading="lazy">
+    <section class="academic-section" aria-labelledby="papers">
+      <h2 id="papers">Publications</h2>
+    </section>
+
+    <section class="academic-section" aria-labelledby="highlights">
+      <h2 id="highlights">Project Highlights</h2>
+      <article class="academic-project">
+        <a href="./projects.html#yizhuang" aria-label="查看《衣庄：西草市》项目">
+          <img src="./yizhuang.webp" width="1672" height="941" alt="《衣庄：西草市》开场画面">
         </a>
         <div>
-          <h3><a href="./projects.html#yizhuang">《衣庄：西草市》</a></h3>
-          <p>以 1917 年冬的北京前门西草市为背景的网页互动叙事游戏。玩家进入一家制衣铺，从裁衣和试身推进故事。</p>
-          <div class="link-row">
-            <a href="https://beanza.github.io/yizhuang-game/">在线试玩</a>
-            <a href="https://github.com/Beanza/yizhuang-game">源码</a>
+          <h3><a href="./projects.html#yizhuang">《衣庄：西草市》</a> <span>(2026)</span></h3>
+          <div class="academic-project-links">
+            <a href="https://beanza.github.io/yizhuang-game/">Demo</a>
+            <span aria-hidden="true">/</span>
+            <a href="https://github.com/Beanza/yizhuang-game">Code</a>
           </div>
+          <p>以 1917 年冬的北京前门西草市为背景的互动叙事游戏，包含裁衣、试身与舞台演出。</p>
         </div>
       </article>
+      <p><a href="./projects.html">View all projects</a></p>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="shell">
-      <span>Beanza</span>
-      <a href="https://github.com/Beanza">GitHub</a>
-    </div>
-  </footer>
 </body>
 </html>

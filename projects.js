@@ -126,13 +126,13 @@ function prepareDraftingCanvas() {
 
   function draw(time) {
     context.clearRect(0, 0, width, height);
-    const motifWidth = Math.min(530, width * (width < 450 ? 0.47 : 0.58));
-    const left = width - motifWidth - 8;
+    const motifWidth = Math.min(630, width * (width < 450 ? 0.46 : 0.54));
+    const left = width - motifWidth - width * 0.065;
     const x = (fraction) => left + fraction * motifWidth;
-    const y = (fraction) => fraction * height;
+    const y = (fraction) => (fraction * 0.74 + 0.02) * height;
 
     context.lineWidth = 1;
-    context.strokeStyle = "rgba(255, 234, 216, .46)";
+    context.strokeStyle = "rgba(35, 12, 2, .30)";
     context.beginPath();
     context.moveTo(x(0.17), y(0.83));
     context.quadraticCurveTo(x(0.23), y(0.63), x(0.23), y(0.42));
@@ -148,7 +148,7 @@ function prepareDraftingCanvas() {
     context.closePath();
     context.stroke();
 
-    context.strokeStyle = "rgba(255, 212, 177, .37)";
+    context.strokeStyle = "rgba(35, 12, 2, .23)";
     context.setLineDash([3, 5]);
     context.beginPath();
     context.moveTo(x(0.08), y(0.57));

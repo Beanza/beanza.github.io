@@ -11,7 +11,7 @@
   <script src="./catalog.js" defer></script>
   <script src="./projects.js" defer></script>
 </head>
-<body>
+<body class="portfolio">
   <a class="skip-link" href="#main-content">跳到项目内容</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -19,21 +19,22 @@
       <nav aria-label="主导航">
         <a href="./">主页</a>
         <a href="./projects.html" aria-current="page">项目</a>
-        <a href="https://github.com/Beanza">GitHub</a>
+        <a href="#index-title">项目目录</a>
       </nav>
+      <a class="portfolio-github" href="https://github.com/Beanza">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
-  <main class="shell projects-main" id="main-content">
+  <main id="main-content">
     <header class="project-heading">
       <canvas class="project-drafting" aria-hidden="true"></canvas>
       <div class="project-heading-copy">
-        <h1 class="page-heading">项目档案</h1>
-        <p>研究实践、设计作品与课程作业</p>
-        <a href="#index-title">浏览全部项目 <span aria-hidden="true">↓</span></a>
+        <p>研究实践<br>设计作品与课程作业</p>
+        <h1 class="page-heading" lang="en">Projects</h1>
       </div>
     </header>
 
+    <div class="shell projects-main">
     <article class="project-feature" id="yizhuang" aria-labelledby="yizhuang-title">
       <figure class="project-figure">
         <img src="./yizhuang.webp" width="1672" height="941"
@@ -71,6 +72,7 @@
       <div id="project-catalog"></div>
       <noscript><p>启用 JavaScript 后可以查看和筛选全部项目。</p></noscript>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">
