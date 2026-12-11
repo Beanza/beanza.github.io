@@ -1,0 +1,58 @@
+{
+  "updated": "2026-12-11",
+  "profile": {
+    "name": "窦建秋",
+    "role": "机械工程硕士在读",
+    "affiliation": "北京服装学院",
+    "portrait": "https://avatars.githubusercontent.com/u/53388018?v=4&s=440",
+    "bio": [
+      "我的研究兴趣是服装版型生成与计算机视觉。我关注如何从服装图像和设计图中推断二维裁片与缝合关系，以及怎样利用三维服装仿真检验生成的纸样。",
+      "近期实践包括纸样表示分析、生成方法复现和局部修版。"
+    ],
+    "interests": ["服装版型生成", "计算机视觉", "服装仿真"],
+    "email": "",
+    "links": {
+      "github": "https://github.com/Beanza",
+      "scholar": "",
+      "cv": "",
+      "archive": "https://beanza.github.io/projects.html"
+    },
+    "news": [
+      {
+        "date": "2026.12",
+        "text": "《衣庄：西草市》开放网页版试玩。",
+        "url": "https://beanza.github.io/yizhuang-game/"
+      }
+    ]
+  },
+  "publications": [],
+  "projects": [
+    {
+      "name": "《衣庄：西草市》",
+      "description": "以 1917 年冬的北京前门西草市为背景的互动叙事游戏，包含裁衣、试身与舞台演出。",
+      "tags": ["JavaScript", "网页交互", "服装文化"],
+      "repoUrl": "https://github.com/Beanza/yizhuang-game",
+      "demoUrl": "https://beanza.github.io/yizhuang-game/"
+    }
+  ],
+  "experience": [
+    {
+      "period": "2026.09 – 至今",
+      "title": "机械工程硕士在读",
+      "organization": "北京服装学院",
+      "details": "研究兴趣包括服装版型生成、计算机视觉和服装仿真。"
+    },
+    {
+      "period": "2026.07 起",
+      "title": "智能虚拟试衣镜项目 · 服装版型模块",
+      "organization": "",
+      "details": "负责服装版型模块的算法设计、模型微调与测试，并参与系统联调。"
+    },
+    {
+      "period": "2018.09 – 2022.06",
+      "title": "计算机科学与技术本科",
+      "organization": "邯郸学院",
+      "details": ""
+    }
+  ]
+}
