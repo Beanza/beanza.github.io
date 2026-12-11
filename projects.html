@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Beanza 的研究、设计与开发项目和课程作业。">
+  <title>项目 · Beanza</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./projects.css">
+  <script src="./coursework.js" defer></script>
+  <script src="./catalog.js" defer></script>
+  <script src="./projects.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到项目内容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="./">Beanza</a>
+      <nav aria-label="主导航">
+        <a href="./">主页</a>
+        <a href="./projects.html" aria-current="page">项目</a>
+        <a href="https://github.com/Beanza">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell projects-main" id="main-content">
+    <header class="project-heading">
+      <canvas class="project-drafting" aria-hidden="true"></canvas>
+      <div class="project-heading-copy">
+        <h1 class="page-heading">项目档案</h1>
+        <p>研究实践、设计作品与课程作业</p>
+        <a href="#index-title">浏览全部项目 <span aria-hidden="true">↓</span></a>
+      </div>
+    </header>
+
+    <article class="project-feature" id="yizhuang" aria-labelledby="yizhuang-title">
+      <figure class="project-figure">
+        <img src="./yizhuang.webp" width="1672" height="941"
+             alt="《衣庄：西草市》开场画面">
+      </figure>
+      <div class="project-copy">
+        <h2 id="yizhuang-title">衣庄：西草市</h2>
+        <p class="project-meta">设计与开发 · 网页叙事游戏</p>
+        <p>1917 年冬，北京前门西草市。一张急帖送到制衣铺，玩家需要在开锣前完成一身舞衣。游戏把 3D 裁衣、试身和舞台演出编入同一条故事线。</p>
+        <p class="project-links">
+          <a href="https://beanza.github.io/yizhuang-game/">在线试玩</a>
+          <a href="https://github.com/Beanza/yizhuang-game">查看源码</a>
+        </p>
+      </div>
+    </article>
+
+    <section class="project-index" aria-labelledby="index-title">
+      <h2 id="index-title">全部项目</h2>
+      <form class="project-filters" id="project-filters" role="search" aria-label="项目筛选" hidden>
+        <div class="project-filter">
+          <label for="project-search">搜索项目</label>
+          <input id="project-search" type="search" placeholder="名称、主题或课程" autocomplete="off">
+        </div>
+        <div class="project-filter">
+          <label for="project-category">分类</label>
+          <select id="project-category">
+            <option value="">全部分类</option>
+            <option value="研究">研究</option>
+            <option value="设计与开发">设计与开发</option>
+            <option value="课程作业">课程作业</option>
+          </select>
+        </div>
+      </form>
+      <p class="project-result" id="project-result" role="status"></p>
+      <div id="project-catalog"></div>
+      <noscript><p>启用 JavaScript 后可以查看和筛选全部项目。</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">Beanza</div>
+  </footer>
+</body>
+</html>
