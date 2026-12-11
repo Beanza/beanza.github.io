@@ -1,0 +1,169 @@
+.portfolio {
+  --project-accent: #1d4ed8;
+  --project-border: #e2e8f0;
+  --showcase-wash: #f8fafc;
+  --showcase-button: #1f2937;
+}
+
+.portfolio .site-header {
+  background: #fff;
+  border-bottom: 1px solid var(--project-border);
+}
+
+.portfolio .header-inner {
+  width: min(calc(100% - 3rem), 68rem);
+  min-height: 3.7rem;
+}
+
+.portfolio .wordmark { font-size: 1.05rem; }
+.portfolio .header-inner nav { background: transparent; }
+.portfolio .header-inner nav a[aria-current="page"] { background: #eef2ff; color: var(--project-accent); }
+.portfolio-github { border-color: #64748b; color: var(--showcase-button); }
+.portfolio-github:hover { background: var(--showcase-wash); }
+
+.project-heading.showcase-hero {
+  min-height: 0;
+  align-items: center;
+  background: var(--showcase-wash);
+  color: var(--ink);
+}
+
+.showcase-hero .project-drafting {
+  filter: brightness(.7) saturate(1.15);
+  opacity: .61;
+  mask-image: linear-gradient(90deg, transparent 43%, #000 94%);
+}
+
+.showcase-intro {
+  width: min(calc(100% - 3rem), 47rem);
+  padding-block: clamp(3.3rem, 7vw, 5.3rem) clamp(2.6rem, 5vw, 3.9rem);
+  text-align: center;
+}
+
+.showcase-intro p { margin: 0; }
+.showcase-type { color: #475569; font-size: .87rem; font-weight: 650; }
+
+.showcase-hero .page-heading {
+  margin-block: .45rem .75rem;
+  font: 750 clamp(2.15rem, 5.6vw, 3.65rem)/1.13 var(--sans);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.showcase-intro .showcase-byline { font-size: 1.05rem; font-weight: 650; }
+.showcase-byline a { color: var(--project-accent); }
+.showcase-intro .showcase-setting { margin-top: .25rem; color: #475569; font-size: .94rem; }
+
+.showcase-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: 1.2rem;
+}
+
+.showcase-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  min-height: 2.55rem;
+  padding: .38rem .92rem;
+  border: 1px solid var(--showcase-button);
+  border-radius: 999px;
+  background: var(--showcase-button);
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.showcase-pill:hover { background: #374151; }
+.showcase-pill--secondary { background: #fff; color: var(--showcase-button); }
+.showcase-pill--secondary:hover { background: #eef2ff; }
+.showcase-pill svg { width: 1rem; height: 1rem; flex: none; }
+
+.showcase-teaser {
+  width: min(calc(100% - 3rem), 60rem);
+  margin: clamp(1.35rem, 4vw, 2.5rem) auto 0;
+}
+
+.showcase-teaser img {
+  width: 100%;
+  border: 1px solid var(--project-border);
+  border-radius: .55rem;
+  background: #f0e5d5;
+}
+
+.showcase-teaser figcaption {
+  max-width: 44rem;
+  margin: .6rem auto 0;
+  color: #475569;
+  font-size: .87rem;
+  text-align: center;
+}
+
+.showcase-summary {
+  margin-top: clamp(1.6rem, 4vw, 2.75rem);
+  padding-block: clamp(2rem, 5vw, 3.25rem);
+  border-block: 1px solid var(--project-border);
+  background: var(--showcase-wash);
+}
+
+.showcase-reading {
+  width: min(calc(100% - 3rem), 43rem);
+  margin-inline: auto;
+}
+
+.showcase-summary h2, .showcase-method > h2 {
+  margin-bottom: .9rem;
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
+  text-align: center;
+}
+
+.showcase-reading p + p { margin-top: .65rem; }
+
+.showcase-method {
+  width: min(calc(100% - 3rem), 60rem);
+  padding-top: clamp(2rem, 5vw, 3.25rem);
+}
+
+.showcase-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.showcase-steps li {
+  padding: .9rem 1rem;
+  border: 1px solid var(--project-border);
+  border-radius: .45rem;
+}
+
+.showcase-steps h3 { margin-bottom: .35rem; font-size: 1rem; }
+.showcase-steps p { color: #475569; font-size: .93rem; }
+.projects-main a:hover { color: #1e40af; }
+
+@media (max-width: 640px) {
+  .portfolio .header-inner {
+    width: calc(100% - 2rem);
+    min-height: 3.4rem;
+    gap: .25rem .55rem;
+    flex-wrap: wrap;
+  }
+  .portfolio .header-inner nav {
+    position: static;
+    order: 3;
+    width: 100%;
+    transform: none;
+    justify-content: center;
+    padding: 0 0 .35rem;
+  }
+  .portfolio .header-inner nav a { padding-inline: .6rem; }
+  .showcase-intro, .showcase-teaser, .showcase-reading, .showcase-method { width: calc(100% - 2rem); }
+  .showcase-hero .project-drafting { opacity: .43; }
+  .showcase-steps { grid-template-columns: 1fr; }
+}
