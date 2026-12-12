@@ -260,7 +260,7 @@ main.shell:has(.language-switch:not([hidden])) { padding-top: 12px; }
       <button id="news-toggle" class="news-toggle" type="button" aria-controls="news-list" aria-expanded="false" data-ui-text="showMore" hidden>Show more</button>
     </section>
 
-    <section id="publications" class="section" aria-labelledby="publications-heading">
+    <section id="publications" class="section" aria-labelledby="publications-heading" hidden>
       <h2 id="publications-heading" data-ui-text="publicationsHeading">Publications</h2>
       <form id="publication-filters" class="publication-filters" aria-label="Filter publications" data-ui-label="publicationFilters" hidden>
         <div id="publication-tags" class="filter-chips" role="group" aria-label="Filter publications by topic" data-ui-label="publicationTopics"></div>
@@ -941,6 +941,7 @@ function publicationRow(item, ui) {
 
 function initPublications(items, ui, listenerOptions) {
   const publications = entries(items).filter((item) => item.type !== "project");
+  byId("publications").hidden = publications.length === 0;
   const list = byId("publication-list");
   const filters = byId("publication-filters");
   const tagList = byId("publication-tags");
@@ -1109,6 +1110,7 @@ function renderPage(language) {
   const locales = window.ACADEMIC_DATA;
   const data = showDemo ? locales?.demo : language === "zh-CN" ? locales?.zh : locales?.real;
   if (!data?.profile) {
+    byId("publications").hidden = false;
     setText("publication-status", ui.unavailable);
     return;
   }
