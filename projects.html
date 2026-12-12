@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="JanKioDou 的项目与课程作业目录，涵盖服装纸样、仿真、交互开发与课程实验。">
+  <meta name="description" content="JanKioDou 的精选项目，涵盖计算机视觉、AI 应用、数字服装与软件开发。">
   <title>项目与课程作业 · JanKioDou</title>
   <style>
 :root {
@@ -123,17 +123,15 @@ button, select { cursor: pointer; }
   border: 1px solid #edbf9966;
   border-radius: .6rem;
 }
-.feature-image { display: block; border-radius: .52rem .52rem 0 0; overflow: hidden; }
-.feature-image img { width: 100%; aspect-ratio: 16/8; object-fit: cover; }
 .feature-body { padding: clamp(1rem, 2.4vw, 1.6rem); }
 .feature-kicker { color: var(--thread); font-size: .79rem; }
 .feature-body h2 { margin-block: .22rem .26rem; font-size: clamp(1.35rem, 3vw, 2.15rem); line-height: 1.22; }
-.feature-body h2 a { text-decoration: none; }
-.feature-body h2 a:hover { text-decoration: underline; text-underline-offset: .16em; }
-.feature-body h2 + p { color: var(--night-muted); font-size: .92rem; }
-.feature-actions { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; margin-top: .8rem; }
-.feature-actions a { color: var(--thread); text-decoration: none; font-size: .88rem; }
-.feature-actions a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.shortlist { list-style: none; margin: .9rem 0 0; padding: 0; }
+.shortlist li { padding-block: .75rem; border-top: 1px solid #edbf9933; }
+.shortlist li:last-child { padding-bottom: 0; }
+.shortlist a { color: var(--night-light); font-weight: 650; text-decoration: underline; text-decoration-color: #efb27d88; text-underline-offset: .2em; }
+.shortlist a:hover { color: var(--thread); text-decoration-color: currentColor; }
+.shortlist-meta { display: block; margin-top: .2rem; color: var(--night-muted); font-size: .83rem; line-height: 1.48; }
 
 .archive { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem); scroll-margin-top: 1.3rem; }
 .archive-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .7rem 1.4rem; flex-wrap: wrap; }
@@ -163,13 +161,11 @@ button, select { cursor: pointer; }
 #clear-project-filters { background: transparent; color: var(--link); font-size: .83rem; }
 #clear-project-filters:hover { background: #eae3d7; }
 
-.project-category { margin-top: clamp(1.8rem, 4.6vw, 3.6rem); }
-.project-category-title { margin-bottom: .9rem; padding-left: .8rem; border-left: .22rem solid #a65e42; font-size: 1.25rem; line-height: 1.25; }
 .project-items {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0;
+  margin: clamp(1rem, 3.2vw, 2rem) 0 0;
   padding: 0;
   gap: 1px;
   overflow: hidden;
@@ -182,8 +178,10 @@ button, select { cursor: pointer; }
   padding: clamp(.85rem, 2.2vw, 1.35rem);
   background: var(--paper);
   overflow-wrap: anywhere;
+  scroll-margin-top: 1.3rem;
 }
-.project-item h4 { font-size: 1rem; line-height: 1.42; }
+.project-item h3 { font-size: 1rem; line-height: 1.42; }
+.project-item:target { background: #f0e9de; }
 .project-item p { margin-top: .4rem; color: #3c433d; font-size: .92rem; }
 .project-item .project-meta { color: var(--muted); font-size: .78rem; }
 .project-item .project-links { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-top: .72rem; }
@@ -206,7 +204,6 @@ button, select { cursor: pointer; }
   .hero-copy h1 { font-size: clamp(2.3rem, 8vw, 3.35rem); }
   .hero-break { display: none; }
   .hero-copy p { margin-bottom: 1rem; }
-  .feature-image img { aspect-ratio: 16/7; }
   .project-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 8.6rem); }
   #clear-project-filters { grid-column: -2; }
 }
@@ -218,9 +215,8 @@ button, select { cursor: pointer; }
 }
 
 </style>
-  <script src="./coursework.js" defer></script>
-  <script src="./catalog.js" defer></script>
-  <script src="./projects.js?v=20261211-2" defer></script>
+  
+  
   
 </head>
 <body id="top">
@@ -242,30 +238,26 @@ button, select { cursor: pointer; }
       <div class="frame hero-inner">
         <div class="hero-copy">
           <h1 id="portfolio-title">项目与<br class="hero-break">课程作业</h1>
-          <p>从服装纸样生成与仿真，到网页游戏与课程实验。</p>
-          <a class="directory-link" href="#project-archive">浏览全部项目 <span aria-hidden="true">↓</span></a>
+          <p>计算机视觉、AI 应用与数字服装。按岗位相关性、独立实现与验证结果排序。</p>
+          <a class="directory-link" href="#project-archive">浏览精选项目 <span aria-hidden="true">↓</span></a>
         </div>
 
-        <article class="feature" aria-labelledby="project-feature-title">
-          <a href="./projects/yizhuang/" class="feature-image" aria-label="查看《衣庄：西草市》项目详情">
-            <img src="./yizhuang.webp" width="1672" height="941" alt="《衣庄：西草市》开场画面中的街巷与城楼" fetchpriority="high">
-          </a>
+        <section class="feature feature-shortlist" aria-labelledby="project-feature-title">
           <div class="feature-body">
-            <p class="feature-kicker">代表作品 · 网页叙事游戏</p>
-            <h2 id="project-feature-title"><a href="./projects/yizhuang/">衣庄：西草市</a></h2>
-            <p>在 1917 年冬的北京西草市，跟随故事完成裁衣、试身与演出。</p>
-            <div class="feature-actions">
-              <a href="./projects/yizhuang/">项目详情 <span aria-hidden="true">→</span></a>
-              <a href="https://beanza.github.io/yizhuang-game/">在线试玩 <span aria-hidden="true">↗</span></a>
-            </div>
+            <h2 id="project-feature-title">优先查看</h2>
+            <ul class="shortlist">
+              <li><a href="#single-view-reconstruction">单视角三维重建与高斯表示轻量化</a><span class="shortlist-meta">三维视觉 · 压缩对照实验</span></li>
+              <li><a href="#dou-face">dou-face 人脸识别与视频马赛克</a><span class="shortlist-meta">计算机视觉 · 视频隐私处理原型</span></li>
+              <li><a href="#editable-pattern-retrieval">可编辑纸样检索与重排</a><span class="shortlist-meta">数字服装 · 检索与几何验证</span></li>
+            </ul>
           </div>
-        </article>
+        </section>
       </div>
     </section>
 
     <section class="frame archive" id="project-archive" aria-labelledby="index-title" tabindex="-1">
       <div class="archive-heading">
-        <h2 id="index-title">全部项目</h2>
+        <h2 id="index-title">精选项目</h2>
         <p class="project-result" id="project-result" role="status"></p>
       </div>
       <form class="project-filters" id="project-filters" role="search" aria-label="项目筛选" hidden>
@@ -285,7 +277,7 @@ button, select { cursor: pointer; }
         <button type="button" id="clear-project-filters" hidden>清除筛选</button>
       </form>
       <div id="project-catalog"></div>
-      <noscript><p>启用 JavaScript 后可以查看和筛选全部项目。</p></noscript>
+      <noscript><p>启用 JavaScript 后可以查看和筛选项目。</p></noscript>
     </section>
   </main>
 
@@ -295,6 +287,394 @@ button, select { cursor: pointer; }
       <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+<script>
+// 按招聘展示优先级维护此列表。分类与关键词筛选会保留该顺序。
+window.PROJECTS = [
+  {
+    "title": "单视角三维重建与高斯表示轻量化",
+    "category": "课程作业",
+    "course": "机器视觉 · 大作业",
+    "summary": "以预训练 SHARP 为重建基线，比较边缘引导、均匀和透明度引导的高斯合并策略，并用完整 SHARP 的渲染结果评估压缩保真度。",
+    "status": "课程实验",
+    "year": 2026,
+    "id": "single-view-reconstruction"
+  },
+  {
+    "title": "dou-face 人脸识别与视频马赛克",
+    "category": "课程作业",
+    "course": "机器视觉 · 实验三",
+    "summary": "以 YuNet 检测人脸、LVFace 提取特征，支持摄像头遮挡和视频人物分组遮挡。导出前可检查并手动补充遮挡。",
+    "status": "课程原型",
+    "year": 2026,
+    "id": "dou-face"
+  },
+  {
+    "title": "可编辑纸样检索与重排",
+    "category": "研究",
+    "year": 2026,
+    "status": "受控预实验",
+    "summary": "在有限的上装候选库中比较视觉相似度检索与结合几何可编辑性的重排，并独立检查生成纸样的轮廓和缝边。另设服装家族留出条件，考察候选范围对结果的影响。",
+    "id": "editable-pattern-retrieval"
+  },
+  {
+    "title": "Bean-Cut 拼图图像分割",
+    "category": "课程作业",
+    "course": "机器视觉 · 实验一",
+    "summary": "以十层 CNN 提供前景线索，结合颜色与位置规则和 GrabCut 完成拼图切割。交互演示同时提供 YOLO 与 Mask R-CNN 对照。",
+    "status": "课程原型",
+    "year": 2026
+  },
+  {
+    "title": "中文评论内容审核离线实验",
+    "category": "设计与开发",
+    "summary": "用小规模中文评论样本检查模型的违规识别，分别计算准确率和违规召回率，并检查漏判样本。",
+    "status": "离线实验",
+    "year": 2026
+  },
+  {
+    "title": "《衣庄：西草市》",
+    "category": "设计与开发",
+    "year": 2026,
+    "status": "已公开",
+    "summary": "以 1917 年北京前门西草市为背景的服装主题网页叙事游戏，包含裁衣、试身和舞台演出。",
+    "links": [
+      {
+        "label": "项目详情",
+        "url": "./projects/yizhuang/"
+      },
+      {
+        "label": "在线试玩",
+        "url": "https://beanza.github.io/yizhuang-game/"
+      },
+      {
+        "label": "GitHub 仓库",
+        "url": "https://github.com/Beanza/yizhuang-game"
+      }
+    ]
+  },
+  {
+    "title": "四海相友",
+    "category": "设计与开发",
+    "summary": "面向长辈的数字生活互助网站，包含常用操作教程、求助入口和家人共享步骤的陪练功能。",
+    "status": "网页作品",
+    "year": 2026
+  },
+  {
+    "title": "dou-zip 视频压缩与重构",
+    "category": "课程作业",
+    "course": "机器视觉 · 实验二",
+    "summary": "比较 DCT、PCA 和 FFT 在视频压缩与重构中的表现，实现导入、参数搜索、重构预览和导出。",
+    "status": "课程原型",
+    "year": 2026
+  },
+  {
+    "title": "连衣裙及运动上衣碰撞审查",
+    "category": "研究",
+    "year": 2026,
+    "status": "数值验证",
+    "summary": "对比不同有符号距离方法在连衣裙上的碰撞判断，并检查运动上衣动态仿真中的穿透与自交。运动上衣仍有未通过的几何检查。"
+  },
+  {
+    "title": "服装接触压力与局部放量",
+    "category": "研究",
+    "year": 2026,
+    "status": "仿真实验",
+    "summary": "以运动短裤为例，在固定人台和材料下比较裆区局部放量前后的接触压力与间隙。压力来自静态仿真，实物压力仍需样衣与传感器验证。"
+  },
+  {
+    "title": "胸部 X 光影像分类竞赛实验",
+    "category": "设计与开发",
+    "summary": "探索 ConvNeXt-Tiny 图像分类和指数移动平均权重，整理模型推理与竞赛提交材料。",
+    "status": "竞赛验证",
+    "year": 2026
+  },
+  {
+    "title": "公用设备仪器智能借还系统",
+    "category": "设计与开发",
+    "course": "大学生创新项目",
+    "summary": "用 Spring、Spring MVC 与 MyBatis 管理设备状态和借还记录，以角色权限区分使用者与管理员操作。",
+    "status": "大创项目",
+    "year": 2021
+  },
+  {
+    "title": "高校党政管理系统",
+    "category": "设计与开发",
+    "course": "毕业设计",
+    "summary": "基于 JavaEE 与 SSM 实现业务管理页面，包含活动公告、支部管理、记录与反馈，以及统计展示。",
+    "status": "毕业设计",
+    "year": 2022
+  },
+  {
+    "title": "GarmageSet 裁片可视化工具",
+    "category": "研究",
+    "year": 2026,
+    "status": "工具原型",
+    "summary": "从现有 OBJ 文件读取二维纸样坐标并显示分片，把三维坐标映射为颜色以检查几何对应。适用于已含二维坐标的样本。",
+    "links": [
+      {
+        "label": "GarmageNet 原论文",
+        "url": "https://arxiv.org/abs/2504.01483"
+      }
+    ]
+  },
+  {
+    "title": "文脉新生 · 粒子实验台",
+    "category": "设计与开发",
+    "summary": "用 React 和 Canvas 2D 试验经线显影、矿彩分流和礼序反馈。支持键盘、触屏及减少动态效果设置。",
+    "status": "视觉交互原型",
+    "year": 2026
+  },
+  {
+    "title": "秩序生花 · 数学图案工作室",
+    "category": "设计与开发",
+    "summary": "以旋转对称和多层嵌套为基础，通过离线互动工具调整参数、生成图案并演示图案形成过程。",
+    "status": "交互工具",
+    "year": 2026
+  },
+  {
+    "title": "桥影双拱丝巾扣",
+    "category": "设计与开发",
+    "summary": "以双拱为造型基础，完成丝巾扣的设计说明、三维模型与可视化预览。",
+    "status": "三维设计",
+    "year": 2026
+  },
+  {
+    "title": "菩提树神发簪",
+    "category": "设计与开发",
+    "summary": "制作发簪三维模型，并为整件与链环小样准备打印切片。链环支撑拆除效果待实物验证。",
+    "status": "三维模型与切片",
+    "year": 2026
+  }
+];
+
+</script>
+<script>
+"use strict";
+
+function prepareCatalog() {
+  const filters = document.querySelector("#project-filters");
+  const search = document.querySelector("#project-search");
+  const category = document.querySelector("#project-category");
+  const catalog = document.querySelector("#project-catalog");
+  const result = document.querySelector("#project-result");
+
+  if (!Array.isArray(window.PROJECTS)) {
+    result.textContent = "项目目录暂时无法载入。";
+    return;
+  }
+
+  const normalize = (value) => String(value ?? "").normalize("NFKC").toLocaleLowerCase();
+  const entries = window.PROJECTS.filter((project) => project?.title && project?.summary);
+  const list = document.createElement("ol");
+  list.className = "project-items";
+  list.setAttribute("role", "list");
+  // 数据顺序就是求职展示顺序，筛选只改变条目的可见性。
+  const projects = entries.map((project) => {
+    const row = renderProject(project);
+    list.append(row);
+    const searchable = normalize([project.title, project.category, project.summary,
+      project.course, project.status, project.year].filter(Boolean).join(" "));
+    return { row, searchable, category: project.category };
+  });
+  catalog.append(list);
+
+  function updateFilters() {
+    const terms = normalize(search.value).trim().split(/\s+/u).filter(Boolean);
+    const selectedCategory = category.value;
+    let visibleCount = 0;
+
+    for (const { row, searchable, category: projectCategory } of projects) {
+      const visible = (!selectedCategory || selectedCategory === projectCategory)
+        && terms.every((term) => searchable.includes(term));
+      row.hidden = !visible;
+      visibleCount += Number(visible);
+    }
+
+    list.hidden = visibleCount === 0;
+    result.textContent = visibleCount ? `${visibleCount} 项` : "没有符合条件的项目。";
+  }
+
+  filters.addEventListener("submit", (event) => event.preventDefault());
+  search.addEventListener("input", updateFilters);
+  category.addEventListener("change", updateFilters);
+  for (const link of document.querySelectorAll('.shortlist a[href^="#"]')) {
+    link.addEventListener("click", () => {
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target?.hidden) return;
+      search.value = "";
+      category.value = "";
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+  filters.hidden = false;
+  updateFilters();
+}
+
+function projectElement(tag, className, label) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  element.textContent = label;
+  return element;
+}
+
+function projectReference(value) {
+  if (typeof value !== "string") return null;
+  const reference = value.trim();
+  if (/^https:\/\//i.test(reference)) return reference;
+  if (!reference || /^(?:[a-z][\w+.-]*:|[\\/]{2})/i.test(reference)) return null;
+  return reference;
+}
+
+function renderProject(project) {
+  const row = document.createElement("li");
+  row.className = "project-item";
+  if (typeof project.id === "string" && /^[a-z][a-z0-9-]*$/i.test(project.id)) {
+    row.id = project.id;
+    row.tabIndex = -1;
+  }
+  row.append(projectElement("h3", "", project.title));
+
+  const meta = [project.category, project.course, project.year, project.status].filter(Boolean).join(" · ");
+  if (meta) row.append(projectElement("p", "project-meta", meta));
+  row.append(projectElement("p", "", project.summary));
+
+  const source = projectReference(project.image);
+  if (source) {
+    const image = document.createElement("img");
+    image.className = "project-preview";
+    image.src = source;
+    image.alt = "";
+    image.loading = "lazy";
+    row.append(image);
+  }
+
+  const links = document.createElement("p");
+  links.className = "project-links";
+  for (const link of project.links ?? []) {
+    const href = projectReference(link.url);
+    if (!href || !link.label) continue;
+    const anchor = projectElement("a", "", link.label);
+    anchor.href = href;
+    links.append(anchor);
+  }
+  if (links.childElementCount) row.append(links);
+  return row;
+}
+
+function prepareDraftingCanvas() {
+  const canvas = document.querySelector(".project-drafting");
+  const context = canvas.getContext("2d");
+  if (!context) return;
+
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const particles = [
+    [0.06, 0.47], [0.13, 0.25], [0.19, 0.70], [0.25, 0.50], [0.29, 0.27],
+    [0.33, 0.77], [0.42, 0.16], [0.44, 0.56], [0.50, 0.84], [0.57, 0.40],
+    [0.63, 0.62], [0.69, 0.21], [0.74, 0.46], [0.79, 0.66], [0.82, 0.34],
+    [0.88, 0.77], [0.93, 0.16], [0.97, 0.48],
+  ];
+  let width = 0;
+  let height = 0;
+  let frameId = 0;
+  let inView = false;
+
+  function draw(time) {
+    context.clearRect(0, 0, width, height);
+    const motifWidth = Math.min(630, width * (width < 450 ? 0.46 : 0.54));
+    const left = width - motifWidth - width * 0.065;
+    const x = (fraction) => left + fraction * motifWidth;
+    const y = (fraction) => (fraction * 0.74 + 0.02) * height;
+
+    context.lineWidth = 1;
+    context.strokeStyle = "rgba(35, 12, 2, .30)";
+    context.beginPath();
+    context.moveTo(x(0.17), y(0.83));
+    context.quadraticCurveTo(x(0.23), y(0.63), x(0.23), y(0.42));
+    context.quadraticCurveTo(x(0.34), y(0.39), x(0.36), y(0.20));
+    context.lineTo(x(0.45), y(0.14));
+    context.quadraticCurveTo(x(0.47), y(0.33), x(0.56), y(0.32));
+    context.lineTo(x(0.62), y(0.85));
+    context.closePath();
+    context.moveTo(x(0.64), y(0.74));
+    context.quadraticCurveTo(x(0.64), y(0.41), x(0.74), y(0.23));
+    context.quadraticCurveTo(x(0.85), y(0.19), x(0.93), y(0.45));
+    context.lineTo(x(0.86), y(0.80));
+    context.closePath();
+    context.stroke();
+
+    context.strokeStyle = "rgba(35, 12, 2, .23)";
+    context.setLineDash([3, 5]);
+    context.beginPath();
+    context.moveTo(x(0.08), y(0.57));
+    context.lineTo(x(0.95), y(0.57));
+    context.moveTo(x(0.45), y(0.20));
+    context.lineTo(x(0.45), y(0.87));
+    context.moveTo(x(0.79), y(0.29));
+    context.lineTo(x(0.79), y(0.85));
+    context.stroke();
+    context.setLineDash([]);
+
+    for (const [index, [horizontal, vertical]] of particles.entries()) {
+      const phase = time * 0.0011 + index * 1.37;
+      const drift = time === 0 ? 0 : 7;
+      const tone = index % 3 === 0 ? "255, 186, 133" : "255, 236, 221";
+      const opacity = 0.57 + Math.sin(phase) * 0.21;
+      context.fillStyle = `rgba(${tone}, ${opacity})`;
+      context.beginPath();
+      context.arc(x(horizontal) + Math.sin(phase) * drift,
+        y(vertical) + Math.cos(phase) * drift, index % 4 === 0 ? 2.3 : 1.4,
+        0, Math.PI * 2);
+      context.fill();
+    }
+  }
+
+  function animate(time) {
+    draw(time);
+    frameId = requestAnimationFrame(animate);
+  }
+
+  function syncAnimation() {
+    if (frameId) cancelAnimationFrame(frameId);
+    frameId = 0;
+    if (!inView || document.hidden || !width || !height) return;
+    if (motion.matches) draw(0);
+    else frameId = requestAnimationFrame(animate);
+  }
+
+  function resize() {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    if (!width || !height) return;
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    draw(0);
+    syncAnimation();
+  }
+
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
+  else window.addEventListener("resize", resize);
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncAnimation();
+    });
+    observer.observe(canvas);
+  } else {
+    inView = true;
+  }
+
+  motion.addEventListener("change", syncAnimation);
+  document.addEventListener("visibilitychange", syncAnimation);
+  resize();
+}
+
+prepareCatalog();
+prepareDraftingCanvas();
+
+</script>
 <script>
 "use strict";
 
