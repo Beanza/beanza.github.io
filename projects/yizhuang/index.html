@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《衣庄：西草市》是一款浏览器叙事游戏。查看裁衣、试身与四拍演出的交互流程、场景素材和引用方式。">
+  <title>衣庄：西草市 · 项目介绍</title>
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #fbfaf6;
+  --white: #fff;
+  --ink: #2a2723;
+  --muted: #625751;
+  --brick: #823d2c;
+  --brick-dark: #5f2b20;
+  --soft: #f1ebe3;
+  --line: #d7cbbd;
+  --display: "Songti SC", STSong, "Noto Serif CJK SC", SimSun, Georgia, serif;
+  --body: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.7 var(--body); }
+[hidden] { display: none !important; }
+h1, h2, h3, p, figure { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: var(--brick); text-underline-offset: .2em; }
+a:hover { color: var(--brick-dark); }
+button { color: inherit; font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #005691; outline-offset: 4px; }
+
+.container, .reading-width { width: min(calc(100% - 2.5rem), 1060px); margin-inline: auto; }
+.reading-width { width: min(calc(100% - 2.5rem), 748px); }
+.container .reading-width { width: min(100%, 748px); }
+.skip-link { position: absolute; z-index: 5; left: 1rem; top: 1rem; padding: .45rem .8rem; background: var(--white); }
+.skip-link:not(:focus) { clip-path: inset(50%); }
+
+.site-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem 1.5rem;
+  flex-wrap: wrap;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: .875rem;
+}
+.site-nav nav { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
+.site-nav a { text-decoration: none; }
+.site-nav a:hover { text-decoration: underline; }
+.back-link { font-weight: 650; }
+
+.hero { padding-block: clamp(2.5rem, 7vw, 5.4rem) 2.1rem; text-align: center; }
+.project-type {
+  display: inline-block;
+  padding: .12rem .78rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--brick-dark);
+  font-size: .8rem;
+  font-weight: 620;
+  letter-spacing: .08em;
+}
+.hero h1 {
+  margin-block: .46rem .08rem;
+  font: 700 clamp(2.45rem, 7.1vw, 5rem)/1.28 var(--display);
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+.setting { font-size: clamp(.96rem, 2vw, 1.12rem); color: var(--muted); }
+.publisher { margin-top: .32rem; color: var(--muted); font-size: .86rem; }
+.project-actions { display: flex; justify-content: center; gap: .55rem; flex-wrap: wrap; margin-top: 1.2rem; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: .29rem .95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: .88rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.pill:hover { border-color: var(--brick); }
+.pill-primary { background: var(--brick); border-color: var(--brick); color: var(--white); }
+.pill-primary:hover { background: var(--brick-dark); color: var(--white); }
+
+.media-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: #211a17;
+  text-align: start;
+  cursor: zoom-in;
+}
+.media-button img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.media-button::after {
+  position: absolute;
+  right: .65rem;
+  bottom: .65rem;
+  padding: .12rem .48rem;
+  border-radius: .25rem;
+  background: rgb(32 26 23 / .9);
+  color: var(--white);
+  font-size: .76rem;
+  content: "放大 ↗" / "";
+}
+.media-button:hover::after { background: var(--brick-dark); }
+.media-unavailable { display: grid; place-items: center; min-height: 8rem; border: 1px dashed var(--line); border-radius: .4rem; color: var(--muted); }
+figcaption { margin-top: .5rem; color: var(--muted); font-size: .875rem; }
+.summary {
+  margin: 1.35rem auto clamp(2.5rem, 7vw, 4.5rem);
+  padding: .75rem 1rem;
+  border-inline-start: 3px solid var(--brick);
+  background: var(--soft);
+  font-weight: 600;
+}
+
+.overview { padding-block: clamp(2.2rem, 5vw, 3.4rem); background: var(--soft); border-block: 1px solid var(--line); }
+.section { margin-block: clamp(2.6rem, 7vw, 4.6rem); }
+h2 { margin-bottom: .62rem; font: 700 clamp(1.65rem, 4vw, 2.3rem)/1.35 var(--display); }
+.section-intro { margin-bottom: 1.25rem; text-align: center; }
+.section-intro p { color: var(--muted); }
+#overview-copy p + p { margin-top: .85rem; }
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.flow-steps li { padding: 1.1rem 1.1rem 1.2rem; background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--brick); }
+.step-order { color: var(--brick-dark); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.flow-steps h3 { margin-bottom: .3rem; font: 700 1.45rem/1.35 var(--display); }
+.flow-steps p { color: var(--muted); font-size: .94rem; }
+
+.scene-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin-bottom: .8rem; }
+.scene-tab { min-height: 42px; padding: .25rem .85rem; background: transparent; border: 1px solid var(--line); border-radius: .3rem; }
+.scene-tab:hover { color: var(--brick); border-color: var(--brick); }
+.scene-tab[aria-selected="true"] { color: var(--white); background: var(--brick); border-color: var(--brick); }
+.scene-panel { width: min(100%, 880px); margin-inline: auto; }
+
+.citation { overflow: hidden; border: 1px solid var(--line); border-radius: .45rem; background: var(--white); }
+.citation-bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .55rem .8rem; background: var(--soft); font-weight: 620; font-size: .84rem; }
+.citation-bar button { min-height: 34px; padding: .18rem .7rem; border: 1px solid var(--line); border-radius: .3rem; background: var(--white); color: var(--brick-dark); }
+.citation-bar button:hover { border-color: var(--brick); }
+pre { max-width: 100%; margin: 0; overflow: auto; padding: .8rem; line-height: 1.7; }
+pre:focus-visible { outline-offset: -3px; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .82rem; }
+.copy-status { min-height: 1.6em; margin-top: .3rem; color: var(--muted); font-size: .85rem; }
+
+.site-footer { border-block-start: 1px solid var(--line); }
+.footer-content { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding-block: 1.1rem 1.25rem; color: var(--muted); font-size: .86rem; }
+
+html.lightbox-open { overflow: hidden; }
+.lightbox { position: fixed; width: min(calc(100% - 1.25rem), 1100px); max-width: none; max-height: calc(100% - 1.25rem); border: 0; overflow: auto; background: #211b17; color: var(--white); border-radius: .55rem; padding: .6rem; }
+.lightbox::backdrop { background: rgb(18 14 12 / .86); }
+.lightbox-content { position: relative; padding-top: 2.65rem; }
+.lightbox img { width: 100%; max-height: 75dvh; object-fit: contain; }
+.lightbox figcaption { padding: .25rem .45rem .45rem; color: #e8ddd4; }
+.close-lightbox { position: absolute; top: 0; right: 0; width: 38px; height: 38px; border: 1px solid #9c897b; border-radius: .3rem; background: #342722; color: var(--white); font-size: 1.25rem; line-height: 1; }
+.close-lightbox:focus-visible { outline-color: #9ed5ff; }
+
+@media (max-width: 650px) {
+  .flow-steps { grid-template-columns: 1fr; gap: .65rem; }
+  .flow-steps li { border-top-width: 1px; border-inline-start: 3px solid var(--brick); }
+  .site-nav nav { gap: .25rem .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+</style>
+  
+  
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <header class="site-nav container">
+    <a class="back-link" href="../../projects.html"><span aria-hidden="true">←</span> 项目目录</a>
+    <nav aria-label="页面导航">
+      <a href="#flow">互动流程</a>
+      <a href="#gallery">场景展示</a>
+      <a href="../../">学术主页</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <header class="hero reading-width">
+      <p id="kind" class="project-type">网页叙事游戏</p>
+      <h1 id="project-title">衣庄：西草市</h1>
+      <p id="setting" class="setting">1917 年冬 · 北京前门西草市</p>
+      <p id="publisher" class="publisher"></p>
+      <nav id="project-actions" class="project-actions" aria-label="项目链接"></nav>
+    </header>
+
+    <section id="teaser" class="container teaser" aria-label="游戏开场画面">
+      <figure>
+        <div id="teaser-media"></div>
+        <figcaption id="teaser-caption"></figcaption>
+      </figure>
+      <p id="summary" class="summary"></p>
+      <noscript><p>启用 JavaScript 后可以查看场景和引用，或<a href="https://beanza.github.io/yizhuang-game/">直接打开网页版试玩</a>。</p></noscript>
+    </section>
+
+    <section class="overview" aria-labelledby="overview-title">
+      <div class="reading-width">
+        <h2 id="overview-title">作品简介</h2>
+        <div id="overview-copy"></div>
+      </div>
+    </section>
+
+    <section id="flow" class="container section" aria-labelledby="flow-title">
+      <div class="reading-width section-intro">
+        <h2 id="flow-title">互动流程</h2>
+      </div>
+      <ol id="flow-steps" class="flow-steps"></ol>
+    </section>
+
+    <section id="gallery" class="container section gallery" aria-labelledby="gallery-title">
+      <div class="reading-width section-intro">
+        <h2 id="gallery-title">场景展示</h2>
+        <p id="gallery-note">以下场景图来自已公开的游戏素材。</p>
+      </div>
+      <div id="scene-tabs" class="scene-tabs" role="tablist" aria-label="按场景查看"></div>
+      <div id="scene-panels"></div>
+    </section>
+
+    <section id="bibtex" class="reading-width section" aria-labelledby="bibtex-title">
+      <h2 id="bibtex-title">项目引用</h2>
+      <div class="citation">
+        <div class="citation-bar">
+          <span>BibTeX</span>
+          <button id="copy-citation" type="button">复制</button>
+        </div>
+        <pre tabindex="0" aria-label="项目的 BibTeX 引用"><code id="bibtex-code"></code></pre>
+      </div>
+      <p id="copy-status" class="copy-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <span>《衣庄：西草市》</span>
+      <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox" aria-label="大图预览">
+    <div class="lightbox-content">
+      <button id="close-lightbox" class="close-lightbox" type="button" aria-label="关闭大图预览" autofocus>×</button>
+      <figure>
+        <img id="lightbox-image" alt="">
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+  </dialog>
+<script>
+// 场景图直接读取原游戏已公开的素材，替换页面内容时可在这里更新。
+window.YIZHUANG_PROJECT = {
+  title: "衣庄：西草市",
+  kind: "网页叙事游戏",
+  setting: "1917 年冬 · 北京前门西草市",
+  publisher: { name: "Beanza", url: "https://github.com/Beanza" },
+  actions: [
+    { label: "在线试玩", url: "https://beanza.github.io/yizhuang-game/", primary: true },
+    { label: "GitHub 仓库", url: "https://github.com/Beanza/yizhuang-game" },
+    { label: "BibTeX", url: "#bibtex" },
+  ],
+  teaser: {
+    src: "../../yizhuang.webp",
+    fallback: "https://beanza.github.io/yizhuang.webp",
+    alt: "《衣庄：西草市》的开场画面，冬日街巷尽头可见城楼",
+    caption: "游戏开场 · 西草市街景",
+  },
+  summary: "玩家从西草市的制衣铺出发，亲手裁制一身舞衣，试身后再带它登台。",
+  overview: [
+    "一张急帖送进制衣铺，舞衣要在开锣前交付。游戏以这个委托串起制衣和演出两段体验。玩家先在裁衣案上动手制作，再通过试身观察衣服在动作中的表现。",
+    "随后，视角从制衣铺转向舞台。玩家根据节拍控制绸带动作，把舞衣带入演出情节。",
+  ],
+  steps: [
+    { title: "裁衣", description: "查看制作要求，在裁衣案的交互区域作出选择，推进舞衣制作。" },
+    { title: "试身", description: "请周师傅试身，观察抬臂、侧过门、小转身和灯下站定时的穿着表现。" },
+    { title: "演出", description: "随舞台的四拍提示操作绸带，完成演出。" },
+  ],
+  scenes: [
+    {
+      label: "裁衣",
+      src: "https://beanza.github.io/yizhuang-game/assets/bench/bench.webp",
+      alt: "从玩家视角俯视裁衣案，台面布置了织物与裁衣工具",
+      caption: "裁衣案底图。试玩时，玩家可以点击台面上的交互区域。",
+    },
+    {
+      label: "试身",
+      src: "https://beanza.github.io/yizhuang-game/assets/bg/dusk_00_base.webp",
+      alt: "黄昏时分的制衣铺室内背景",
+      caption: "黄昏试身的场景底图。玩家在制衣铺中观察周师傅试身。",
+    },
+    {
+      label: "演出",
+      src: "https://beanza.github.io/yizhuang-game/assets/stage4/beat2.webp",
+      alt: "四拍演出第二拍的游戏场景图",
+      caption: "演出第二拍的场景图，该图也出现在游戏尾声的报纸中。",
+    },
+  ],
+  bibtex: `@misc{yizhuang2026,
+  title        = {衣庄：西草市},
+  year         = {2026},
+  howpublished = {Browser-based narrative game},
+  note         = {Published by Beanza},
+  url          = {https://beanza.github.io/yizhuang-game/}
+}`,
+};
+
+</script>
+<script>
+"use strict";
+
+const byId = (id) => document.getElementById(id);
+
+function makeElement(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function makeLink(text, href, className) {
+  const link = makeElement("a", className, text);
+  link.href = href;
+  return link;
+}
+
+function renderHeader(project) {
+  byId("project-title").textContent = project.title;
+  byId("kind").textContent = project.kind;
+  byId("setting").textContent = project.setting;
+  if (project.publisher) {
+    const { name, url } = project.publisher;
+    byId("publisher").append("项目发布 · ", makeLink(name, url));
+  }
+  for (const action of project.actions) {
+    if (!action.url) continue;
+    const style = action.primary ? "pill pill-primary" : "pill";
+    byId("project-actions").append(makeLink(action.label, action.url, style));
+  }
+}
+
+// 原生 dialog 将焦点限制在弹层中，并提供 Escape 关闭行为。
+function setupLightbox() {
+  const dialog = byId("lightbox");
+  const image = byId("lightbox-image");
+  const caption = byId("lightbox-caption");
+  const close = byId("close-lightbox");
+  let opener;
+
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    document.documentElement.classList.remove("lightbox-open");
+    image.removeAttribute("src");
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+    opener = null;
+  });
+  image.addEventListener("error", () => {
+    if (!dialog.open) return;
+    image.hidden = true;
+    caption.textContent = "图片暂时无法显示。";
+  });
+
+  return (media, trigger) => {
+    opener = trigger;
+    image.alt = media.alt;
+    image.hidden = false;
+    image.src = trigger.querySelector("img").currentSrc || media.src;
+    caption.textContent = media.caption;
+    dialog.showModal();
+    document.documentElement.classList.add("lightbox-open");
+  };
+}
+
+function mediaButton(media, showImage, eager = false) {
+  const button = makeElement("button", "media-button");
+  button.type = "button";
+  button.setAttribute("aria-label", `放大查看 ${media.alt}`);
+  const image = makeElement("img");
+  image.alt = media.alt;
+  image.loading = eager ? "eager" : "lazy";
+  image.decoding = "async";
+  image.addEventListener("error", () => {
+    if (media.fallback && image.getAttribute("src") !== media.fallback) {
+      image.src = media.fallback;
+      return;
+    }
+    button.replaceWith(makeElement("div", "media-unavailable", "图片暂时无法显示。"));
+  });
+  image.src = media.src;
+  button.append(image);
+  button.addEventListener("click", () => showImage(media, button));
+  return button;
+}
+
+function renderSections(project, showImage) {
+  byId("teaser-media").append(mediaButton(project.teaser, showImage, true));
+  byId("teaser-caption").textContent = project.teaser.caption;
+  byId("summary").textContent = project.summary;
+  byId("overview-copy").append(...project.overview.map((paragraph) => makeElement("p", "", paragraph)));
+
+  project.steps.forEach(({ title, description }, index) => {
+    const step = makeElement("li");
+    const order = makeElement("span", "step-order", `0${index + 1}`);
+    order.setAttribute("aria-hidden", "true");
+    step.append(order, makeElement("h3", "", title), makeElement("p", "", description));
+    byId("flow-steps").append(step);
+  });
+}
+
+// 按方向键、Home 或 End 移动并激活场景，Tab 则进入当前面板。
+function renderGallery(scenes, showImage) {
+  const tabs = [];
+  const panels = [];
+  scenes.forEach((scene, index) => {
+    const tab = makeElement("button", "scene-tab", scene.label);
+    tab.id = `scene-tab-${index + 1}`;
+    tab.type = "button";
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", `scene-panel-${index + 1}`);
+    tab.addEventListener("click", () => activate(index));
+    tabs.push(tab);
+    byId("scene-tabs").append(tab);
+
+    const panel = makeElement("div", "scene-panel");
+    panel.id = `scene-panel-${index + 1}`;
+    panel.tabIndex = 0;
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    const figure = makeElement("figure");
+    figure.append(mediaButton(scene, showImage), makeElement("figcaption", "", scene.caption));
+    panel.append(figure);
+    panels.push(panel);
+    byId("scene-panels").append(panel);
+  });
+
+  if (!tabs.length) {
+    byId("gallery").hidden = true;
+    return;
+  }
+
+  function activate(index) {
+    tabs.forEach((tab, position) => {
+      const current = position === index;
+      tab.tabIndex = current ? 0 : -1;
+      tab.setAttribute("aria-selected", String(current));
+      panels[position].hidden = !current;
+    });
+  }
+
+  byId("scene-tabs").addEventListener("keydown", (event) => {
+    const focused = tabs.indexOf(event.target);
+    if (focused < 0) return;
+    const directions = {
+      ArrowRight: (focused + 1) % tabs.length,
+      ArrowLeft: (focused + tabs.length - 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    };
+    if (!Object.hasOwn(directions, event.key)) return;
+    event.preventDefault();
+    const targetIndex = directions[event.key];
+    activate(targetIndex);
+    tabs[targetIndex].focus();
+  });
+  activate(0);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // 本地双击或剪贴板权限受限时，尝试以临时选区复制。
+    const opener = document.activeElement;
+    const field = makeElement("textarea");
+    field.value = text;
+    field.readOnly = true;
+    field.style.cssText = "position:fixed;inset:0 auto auto 0;opacity:0;pointer-events:none";
+    document.body.append(field);
+    field.select();
+    try {
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+    }
+  }
+}
+
+function renderCitation(text) {
+  const button = byId("copy-citation");
+  const status = byId("copy-status");
+  byId("bibtex-code").textContent = text;
+  let timer;
+
+  button.addEventListener("click", async () => {
+    clearTimeout(timer);
+    const success = await copyText(text);
+    button.textContent = success ? "已复制" : "复制";
+    status.textContent = success ? "已复制项目引用。" : "无法自动复制，请选中引用文本后手动复制。";
+    if (success) timer = setTimeout(() => {
+      button.textContent = "复制";
+      status.textContent = "";
+    }, 2000);
+  });
+}
+
+const project = window.YIZHUANG_PROJECT;
+if (project) {
+  const showImage = setupLightbox();
+  renderHeader(project);
+  renderSections(project, showImage);
+  renderGallery(project.scenes, showImage);
+  renderCitation(project.bibtex);
+}
+
+</script>
+</body>
+</html>
