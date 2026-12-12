@@ -1,11 +1,14 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Academic homepage with research interests, publications, and projects.">
-  <title>Academic Homepage</title>
+  <meta name="description" content="Academic homepage of JanKioDou, a master's student in mechanical engineering at Beijing Institute of Fashion Technology working on garment pattern generation and computer vision.">
+  <title>JanKioDou · Academic Homepage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&amp;display=swap">
   <style>
 :root {
   color-scheme: light;
@@ -45,6 +48,32 @@ main.shell { padding-block: 34px 32px; }
 .skip-link:focus { transform: none; }
 .demo-notice { margin-bottom: 14px; color: var(--wine); }
 
+main.shell:has(.language-switch:not([hidden])) { padding-top: 12px; }
+.language-switch {
+  display: flex;
+  width: fit-content;
+  margin: 0 0 6px auto;
+  align-items: center;
+  gap: 2px;
+}
+.language-switch button {
+  min-height: 28px;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--link);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.language-switch button:hover { color: var(--wine); text-decoration: underline; }
+.language-switch button[aria-pressed="true"] {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(125px, 29%);
@@ -52,7 +81,12 @@ main.shell { padding-block: 34px 32px; }
   align-items: center;
 }
 
-.hero h1 {
+.profile-name-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: .05em .32em;
   margin-bottom: 12px;
   font-size: 32px;
   line-height: 1.24;
@@ -60,12 +94,14 @@ main.shell { padding-block: 34px 32px; }
   text-align: center;
 }
 
-.profile-english-name, .profile-chinese-name { display: inline; }
-.profile-chinese-name { margin-left: .32em; font-size: .79em; }
-.profile-line, .bio p + p { margin-bottom: 12px; }
-.profile-line:not(:has(span:not(:empty))), #last-updated:empty { display: none; }
-#profile-role:not(:empty) + #profile-affiliation:not(:empty)::before { content: " · "; white-space: pre; }
-.bio p + p { margin-top: 12px; }
+.profile-name-en, .profile-name-zh { font-size: inherit; line-height: inherit; }
+.profile-name-en {
+  font-family: "Dancing Script", "Snell Roundhand", "Segoe Script", "Apple Chancery", cursive;
+  font-weight: 600;
+}
+
+#last-updated:empty { display: none; }
+.bio p + p { margin-block: 12px; }
 .bio p:last-child { margin-bottom: 0; }
 .bio-column p { overflow-wrap: anywhere; }
 
@@ -152,7 +188,7 @@ main.shell { padding-block: 34px 32px; }
 .publication-status:empty { display: none; }
 .publication-empty button { margin-top: 7px; }
 
-.publication-list, .experience-list { list-style: none; margin: 0; padding: 0; }
+.publication-list { list-style: none; margin: 0; padding: 0; }
 .publication-row {
   display: grid;
   grid-template-columns: 160px minmax(0, 1fr);
@@ -162,7 +198,7 @@ main.shell { padding-block: 34px 32px; }
 }
 .publication-media img, .publication-placeholder { width: 100%; height: auto; border-radius: 4px; background: var(--surface); }
 .publication-placeholder { display: grid; min-height: 100px; place-items: center; color: var(--muted); font-size: 12px; }
-.publication-title, .experience-content h3 { font-size: 14px; font-weight: 700; }
+.publication-title { font-size: 14px; font-weight: 700; }
 .project-year { font-weight: 400; }
 .publication-content { overflow-wrap: anywhere; }
 .publication-authors, .publication-meta, .publication-summary, .publication-links { margin-top: 3px; }
@@ -172,14 +208,6 @@ main.shell { padding-block: 34px 32px; }
 .publication-bibtex { margin-top: 5px; padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
 .publication-bibtex pre { overflow: auto; margin: 5px 0 0; font-size: 12px; }
 .bibtex-feedback { margin-left: 5px; color: var(--muted); font-size: 12px; }
-
-.experience-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 16px; align-items: center; }
-.experience-item:has(> .experience-icon) { grid-template-columns: 52px minmax(0, 1fr); }
-.experience-item + .experience-item { margin-top: 14px; }
-.experience-icon { width: 52px; height: 52px; object-fit: contain; }
-.experience-icon img { width: 100%; height: 100%; object-fit: contain; }
-.experience-period { color: var(--muted); font-size: 13px; }
-.experience-content p { margin-top: 2px; }
 
 .site-footer { color: var(--muted); font-size: 12px; }
 .footer-inner {
@@ -205,41 +233,44 @@ main.shell { padding-block: 34px 32px; }
   .publication-media { width: min(160px, 100%); }
 }
 
-</style>
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#content">Skip to content</a>
+  <a class="skip-link" href="#content" data-ui-text="skipLink">Skip to content</a>
   <main id="content" class="shell" tabindex="-1">
-    <p id="demo-notice" class="demo-notice" role="note" hidden>Fictional data for testing the page.</p>
-    <noscript><p>Enable JavaScript to display the academic profile.</p></noscript>
+    <div id="language-switch" class="language-switch" role="group" aria-label="Page language" data-ui-label="languageSwitch" hidden>
+      <button type="button" lang="en" data-language="en" aria-pressed="true">English</button>
+      <button type="button" lang="zh-CN" data-language="zh-CN" aria-pressed="false">中文</button>
+    </div>
+    <p id="demo-notice" class="demo-notice" role="note" data-ui-text="demoNotice" hidden>Fictional data for testing the page.</p>
+    <noscript><p data-ui-text="noscript">Enable JavaScript to display the academic profile.</p></noscript>
 
     <section id="about" class="hero" aria-labelledby="profile-name">
       <div class="bio-column">
-        <h1 id="profile-name">Academic Homepage</h1>
-        <p class="profile-line"><span id="profile-role"></span><span id="profile-affiliation"></span></p>
+        <h1 id="profile-name" class="profile-name-display"><span class="profile-name-en" lang="en">JanKioDou</span></h1>
         <div id="bio" class="bio"></div>
-        <nav id="profile-links" class="profile-links" aria-label="Academic links"></nav>
+        <nav id="profile-links" class="profile-links" aria-label="Academic links" data-ui-label="academicLinks"></nav>
       </div>
       <figure id="portrait" class="portrait"></figure>
     </section>
 
     <section id="news" class="section" aria-labelledby="news-heading">
-      <h2 id="news-heading">News</h2>
+      <h2 id="news-heading" data-ui-text="newsHeading">News</h2>
       <ul id="news-list" class="news-list"></ul>
-      <button id="news-toggle" class="news-toggle" type="button" aria-controls="news-list" aria-expanded="false" hidden>Show more</button>
+      <button id="news-toggle" class="news-toggle" type="button" aria-controls="news-list" aria-expanded="false" data-ui-text="showMore" hidden>Show more</button>
     </section>
 
     <section id="publications" class="section" aria-labelledby="publications-heading">
-      <h2 id="publications-heading">Publications</h2>
-      <form id="publication-filters" class="publication-filters" aria-label="Filter publications" hidden>
-        <div id="publication-tags" class="filter-chips" role="group" aria-label="Filter publications by topic"></div>
-        <label class="filter-field" for="publication-year">Year
+      <h2 id="publications-heading" data-ui-text="publicationsHeading">Publications</h2>
+      <form id="publication-filters" class="publication-filters" aria-label="Filter publications" data-ui-label="publicationFilters" hidden>
+        <div id="publication-tags" class="filter-chips" role="group" aria-label="Filter publications by topic" data-ui-label="publicationTopics"></div>
+        <label class="filter-field" for="publication-year"><span data-ui-text="year">Year</span>
           <select id="publication-year">
-            <option value="">All years</option>
+            <option value="" data-ui-text="allYears">All years</option>
           </select>
         </label>
-        <label class="filter-field" for="publication-search">Keywords
-          <input id="publication-search" type="search" autocomplete="off" placeholder="Title, author or keyword">
+        <label class="filter-field" for="publication-search"><span data-ui-text="keywords">Keywords</span>
+          <input id="publication-search" type="search" autocomplete="off" placeholder="Title, author or keyword" data-ui-placeholder="searchPlaceholder">
         </label>
       </form>
       <p id="publication-status" class="publication-status" role="status"></p>
@@ -247,18 +278,13 @@ main.shell { padding-block: 34px 32px; }
     </section>
 
     <section id="projects" class="section" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Project Highlights</h2>
+      <h2 id="projects-heading" data-ui-text="projectsHeading">Project Highlights</h2>
       <ul id="project-list" class="publication-list"></ul>
-      <p class="archive-row"><a id="archive-link" class="archive-link" hidden>View all projects</a></p>
-    </section>
-
-    <section id="experience" class="section" aria-labelledby="experience-heading">
-      <h2 id="experience-heading">Experience</h2>
-      <ul id="experience-list" class="experience-list"></ul>
+      <p class="archive-row"><a id="archive-link" class="archive-link" data-ui-text="archiveLink" hidden>View all projects</a></p>
     </section>
 
     <section id="honors" class="section" aria-labelledby="honors-title">
-      <h2 id="honors-title" class="honors-heading">Selected Awards</h2>
+      <h2 id="honors-title" class="honors-heading" data-ui-text="awardsHeading">Selected Awards</h2>
       <ul id="honors-list" class="honors-list"></ul>
     </section>
   </main>
@@ -267,29 +293,26 @@ main.shell { padding-block: 34px 32px; }
     <div class="shell footer-inner">
       <span>© <span id="footer-year"></span> <span id="footer-name"></span></span>
       <span id="last-updated"></span>
-      <span>Layout references <a href="https://nxjiang-jnx.github.io/">Nanxiang Jiang</a> and <a href="https://jonbarron.info/">Jon Barron</a>.</span>
     </div>
   </footer>
 <script>
-// 首页由真实资料（real）和虚构交互样例（demo）两套数据组成。
+// 真实资料的英文版在 real，中文文案在文件末尾，虚构交互样例在 demo。
 window.ACADEMIC_DATA = {
   real: {
     // 个人资料：姓名、机构、简介、研究兴趣与公开链接。
     "profile": {
       "name": "JanKioDou",
-      "chineseName": "窦建秋",
-      "affiliation": "北京服装学院",
-      "affiliationUrl": "https://www.bift.edu.cn/xxgk/xyjj/",
+      "affiliation": "Beijing Institute of Fashion Technology",
+      "affiliationUrl": "https://english.bift.edu.cn/",
       "interests": [
-        "服装版型生成",
-        "计算机视觉",
-        "服装仿真"
+        "Garment Pattern Generation",
+        "Computer Vision",
+        "Garment Simulation"
       ],
-      "role": "机械工程硕士在读",
       "avatar": "https://avatars.githubusercontent.com/u/53388018?v=4&s=440",
       "bio": [
-        "我的研究兴趣是服装版型生成与计算机视觉。我关注如何从服装图像和设计图中推断二维裁片与缝合关系，以及怎样利用三维服装仿真检验生成的纸样。",
-        "近期实践包括纸样表示分析、生成方法复现和局部修版。"
+        "I am pursuing a master’s degree in mechanical engineering at {affiliation}. My research interests are garment pattern generation and computer vision. I study how to infer 2D sewing patterns and stitch connections from garment photographs and design sketches, and how to evaluate generated patterns through 3D garment simulation.",
+        "My recent work includes analyzing sewing pattern representations, reproducing pattern generation methods, and exploring local pattern edits."
       ],
       "links": [
         {
@@ -301,8 +324,9 @@ window.ACADEMIC_DATA = {
     // 动态：建议使用 YYYY-MM 日期，链接可省略。
     "news": [
       {
+        "id": "yizhuang-demo",
         "date": "2026-12",
-        "content": "《衣庄：西草市》开放网页版试玩。",
+        "content": "The browser demo of Yizhuang: Xicaoshi is now available.",
         "url": "https://beanza.github.io/yizhuang-game/"
       }
     ],
@@ -310,59 +334,44 @@ window.ACADEMIC_DATA = {
     "publications": [
       {
         "id": "yizhuang",
-        "title": "《衣庄：西草市》",
+        "title": "Yizhuang: Xicaoshi",
         "type": "project",
         "authors": [],
-        "venue": "互动叙事网页项目",
+        "venue": "Browser-based interactive narrative",
         "year": 2026,
         "selected": true,
         "tags": [
           "Project",
-          "网页交互",
-          "服装文化"
+          "Web Interaction",
+          "Fashion Culture"
         ],
         "teaser": "https://beanza.github.io/yizhuang.webp",
-        "teaserAlt": "《衣庄：西草市》游戏开场画面",
+        "teaserAlt": "Opening screen of Yizhuang: Xicaoshi",
         "links": {
           "project": "https://beanza.github.io/yizhuang-game/",
           "code": "https://github.com/Beanza/yizhuang-game"
         },
-        "summary": "以 1917 年冬的北京前门西草市为背景的互动叙事游戏，包含裁衣、试身与舞台演出。"
-      }
-    ],
-    // 经历：kind 对应教育经历、科研实践等类型。
-    "experience": [
-      {
-        "period": "2026.09—2029.06（预计）",
-        "organization": "北京服装学院（卓越工程师教育培养计划）",
-        "role": "机械工程（数字时尚方向）｜学术型硕士",
-        "description": "人工智能与创新设计学院",
-        "kind": "教育经历"
-      },
-      {
-        "period": "2026.07 起",
-        "organization": "智能虚拟试衣镜项目",
-        "role": "服装版型模块",
-        "description": "负责服装版型模块的算法设计、模型微调与测试，并参与系统联调。",
-        "kind": "科研实践"
+        "summary": "An interactive narrative game set in the Xicaoshi neighborhood of Qianmen, Beijing, in the winter of 1917, with scenes of tailoring, garment fitting, and stage performance."
       }
     ],
     // 荣誉：年份、称号与可选颁发机构。
     "honors": [
       {
+        "id": "huawei-cup",
         "year": 2026,
-        "title": "“华为杯”第二十三届中国研究生数学建模竞赛国家二等奖"
+        "title": "National Second Prize, 23rd China Postgraduate Mathematical Contest in Modeling (Huawei Cup)"
       },
       {
+        "id": "ai-fashion-innovation",
         "year": 2026,
-        "title": "第二届全国大学生人工智能时尚创新设计大赛“智造新时尚”赛道国家级奖项"
+        "title": "National-Level Award, Smart Making · New Fashion Track, 2nd National College Student Artificial Intelligence Fashion Innovation Design Competition"
       },
-      { "title": "“大唐杯”全国大学生移动技术大赛省级三等奖" },
-      { "title": "全国大学生英语竞赛（C 类）省级二等奖" },
-      { "title": "研究生学业奖学金" },
-      { "title": "国家励志奖学金" },
-      { "title": "连续三年获校级一等奖学金" },
-      { "title": "南京航空航天大学计算机学院夏令营优秀营员" }
+      { "id": "datang-cup", "title": "Provincial Third Prize, Datang Cup National College Student Mobile Technology Competition" },
+      { "id": "neccs", "title": "Provincial Second Prize, National English Competition for College Students (Category C)" },
+      { "id": "graduate-scholarship", "title": "Graduate Academic Scholarship" },
+      { "id": "national-scholarship", "title": "National Encouragement Scholarship" },
+      { "id": "university-scholarship", "title": "University First-Class Scholarship, three consecutive years" },
+      { "id": "nuaa-summer-camp", "title": "Outstanding Summer Camp Participant, College of Computer Science and Technology, Nanjing University of Aeronautics and Astronautics" }
     ],
     // 资料更新日期。
     "updated": "2026-12-12",
@@ -373,7 +382,6 @@ window.ACADEMIC_DATA = {
     // 个人资料：姓名、机构、简介、研究兴趣与公开链接。
     "profile": {
       "name": "Lin Sample",
-      "chineseName": "林示例",
       "affiliation": "Example University",
       "lab": "Visual Systems Laboratory",
       "location": "Example City",
@@ -384,9 +392,8 @@ window.ACADEMIC_DATA = {
         "Computer Graphics"
       ],
       "statusBanner": "Fictional development data for testing the academic interface.",
-      "role": "计算机科学研究生（虚构样例）",
       "bio": [
-        "I study how visual models recover structure from observations and use it to support editing.",
+        "I am a computer science graduate student at {affiliation}. I study how visual models recover structure from observations and use it to support editing.",
         "My current work focuses on sparse representations, efficient rendering, and accessible visual interfaces."
       ],
       "links": [
@@ -433,7 +440,7 @@ window.ACADEMIC_DATA = {
       },
       {
         "date": "2025-09",
-        "content": "Began the sample graduate program."
+        "content": "Published the first sample research note."
       }
     ],
     // 成果条目：type 为 project 时展示项目，authors 中 self 标记本人。
@@ -461,7 +468,7 @@ window.ACADEMIC_DATA = {
           "Graphics"
         ],
         "teaser": "data:image/png;base64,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",
-        "teaserAlt": "两条示意曲线，使用虚构数据",
+        "teaserAlt": "Two illustrative curves based on fictional data",
         "links": {
           "paper": "https://example.org/papers/sparse-atlases",
           "project": "https://example.org/projects/sparse-atlases",
@@ -530,22 +537,6 @@ window.ACADEMIC_DATA = {
         "bibtex": "@inproceedings{sample2025editing,\n  title={Editing Local Geometry with Text Constraints},\n  author={Sample, Lin and Example, Casey},\n  booktitle={Example Forum on Language and Geometry},\n  year={2025}\n}"
       }
     ],
-    // 经历：kind 对应教育经历、科研实践等类型。
-    "experience": [
-      {
-        "period": "2025 – Present",
-        "organization": "Example University",
-        "role": "M.S. in Computer Science",
-        "kind": "教育经历",
-        "description": "导师 Avery Example · Fictional program for demonstrating the education timeline."
-      },
-      {
-        "period": "2021 – 2025",
-        "organization": "Sample Institute of Technology",
-        "role": "B.S. in Computing",
-        "kind": "教育经历"
-      }
-    ],
     // 荣誉：年份、称号与可选颁发机构。
     "honors": [
       {
@@ -563,6 +554,50 @@ window.ACADEMIC_DATA = {
   },
 };
 
+// 中文版复用英文版的日期、图片和链接。增补条目时，在对应组用相同 id 填写中文文案。
+{
+  const real = window.ACADEMIC_DATA.real;
+  const mergeTranslations = (items, translations) => items.map((item) => ({ ...item, ...translations[item.id] }));
+
+  window.ACADEMIC_DATA.zh = {
+    ...real,
+    profile: {
+      ...real.profile,
+      chineseName: "窦建秋",
+      affiliation: "北京服装学院",
+      affiliationUrl: "https://www.bift.edu.cn/xxgk/xyjj/",
+      interests: ["服装版型生成", "计算机视觉", "服装仿真"],
+      avatarAlt: "窦建秋的头像",
+      bio: [
+        "我目前在{affiliation}攻读机械工程硕士，研究兴趣是服装版型生成与计算机视觉。我关注如何从服装图像和设计图中推断二维裁片与缝合关系，以及怎样利用三维服装仿真检验生成的纸样。",
+        "近期实践包括纸样表示分析、生成方法复现和局部修版。"
+      ]
+    },
+    news: mergeTranslations(real.news, {
+      "yizhuang-demo": { content: "《衣庄：西草市》开放网页版试玩。" }
+    }),
+    publications: mergeTranslations(real.publications, {
+      yizhuang: {
+        title: "《衣庄：西草市》",
+        venue: "互动叙事网页项目",
+        tags: ["项目", "网页交互", "服装文化"],
+        teaserAlt: "《衣庄：西草市》游戏开场画面",
+        summary: "以 1917 年冬的北京前门西草市为背景的互动叙事游戏，包含裁衣、试身与舞台演出。"
+      }
+    }),
+    honors: mergeTranslations(real.honors, {
+      "huawei-cup": { title: "“华为杯”第二十三届中国研究生数学建模竞赛国家二等奖" },
+      "ai-fashion-innovation": { title: "第二届全国大学生人工智能时尚创新设计大赛“智造新时尚”赛道国家级奖项" },
+      "datang-cup": { title: "“大唐杯”全国大学生移动技术大赛省级三等奖" },
+      neccs: { title: "全国大学生英语竞赛（C 类）省级二等奖" },
+      "graduate-scholarship": { title: "研究生学业奖学金" },
+      "national-scholarship": { title: "国家励志奖学金" },
+      "university-scholarship": { title: "连续三年获校级一等奖学金" },
+      "nuaa-summer-camp": { title: "南京航空航天大学计算机学院夏令营优秀营员" }
+    })
+  };
+}
+
 </script>
 <script>
 "use strict";
@@ -570,6 +605,97 @@ window.ACADEMIC_DATA = {
 const byId = (id) => document.getElementById(id);
 const entries = (value) => Array.isArray(value) ? value : [];
 const normalize = (value) => String(value ?? "").normalize("NFKC").toLocaleLowerCase().trim();
+
+const localeText = {
+  en: {
+    pageTitle: "Academic Homepage",
+    description: "Academic homepage of JanKioDou, a master's student in mechanical engineering at Beijing Institute of Fashion Technology working on garment pattern generation and computer vision.",
+    languageSwitch: "Page language",
+    skipLink: "Skip to content",
+    demoNotice: "Fictional data for testing the page.",
+    academicLinks: "Academic links",
+    portraitUnavailable: "Portrait unavailable",
+    portrait: (name) => `Portrait of ${name}`,
+    email: "Email",
+    newsHeading: "News",
+    noNews: "No news listed yet.",
+    showMore: "Show more",
+    showLess: "Show less",
+    newsDate: (year, month) => `[${month}/${year}]`,
+    publicationsHeading: "Publications",
+    publicationFilters: "Filter publications",
+    publicationTopics: "Filter publications by topic",
+    publicationSelection: "Publication selection",
+    selected: "Selected",
+    all: "All",
+    year: "Year",
+    allYears: "All years",
+    keywords: "Keywords",
+    searchPlaceholder: "Title, author or keyword",
+    publicationCount: (count) => `${count} ${count === 1 ? "publication" : "publications"}`,
+    noResults: "No results match these filters.",
+    reset: "Reset filters",
+    figureUnavailable: "Figure unavailable",
+    figure: (title) => `Illustration for ${title}`,
+    paper: "Paper",
+    project: "Project Page",
+    demo: "Demo",
+    code: "Code",
+    video: "Video",
+    copy: "Copy",
+    copied: "Copied!",
+    copyFailed: "Copy unavailable. Select the citation text to copy it.",
+    projectsHeading: "Project Highlights",
+    archiveLink: "View all projects",
+    awardsHeading: "Selected Awards",
+    lastUpdated: (date) => `Last updated ${date}`,
+    unavailable: "Academic data unavailable.",
+  },
+  "zh-CN": {
+    pageTitle: "个人学术主页",
+    description: "窦建秋的个人学术主页。现就读于北京服装学院机械工程专业，研究兴趣包括服装版型生成与计算机视觉。",
+    languageSwitch: "页面语言",
+    skipLink: "跳转到主要内容",
+    demoNotice: "以下为测试界面用的虚构示例。",
+    academicLinks: "学术外链",
+    portraitUnavailable: "暂无头像",
+    portrait: (name) => `${name}的头像`,
+    email: "邮箱",
+    newsHeading: "最新动态",
+    noNews: "暂无动态。",
+    showMore: "展开更多",
+    showLess: "收起动态",
+    newsDate: (year, month) => `[${year}.${month}]`,
+    publicationsHeading: "论文发表",
+    publicationFilters: "筛选论文",
+    publicationTopics: "按主题筛选论文",
+    publicationSelection: "论文展示范围",
+    selected: "精选",
+    all: "全部",
+    year: "年份",
+    allYears: "所有年份",
+    keywords: "关键词",
+    searchPlaceholder: "标题、作者或关键词",
+    publicationCount: (count) => `${count} 篇论文`,
+    noResults: "没有符合筛选条件的论文。",
+    reset: "重置筛选",
+    figureUnavailable: "暂无配图",
+    figure: (title) => `${title}的配图`,
+    paper: "论文",
+    project: "项目页",
+    demo: "试玩",
+    code: "代码",
+    video: "视频",
+    copy: "复制",
+    copied: "已复制！",
+    copyFailed: "无法自动复制，请选中引用文本后手动复制。",
+    projectsHeading: "代表项目",
+    archiveLink: "查看全部项目",
+    awardsHeading: "荣誉与奖项",
+    lastUpdated: (date) => `最后更新于 ${date}`,
+    unavailable: "暂时无法加载主页资料。",
+  },
+};
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -610,55 +736,61 @@ function setText(id, value) {
   if (node) node.textContent = value ?? "";
 }
 
-function renderProfile(profile, data) {
+function renderProfile(profile, data, ui) {
   const name = profile.name || "";
-  setText("site-name", name);
-  setText("footer-name", name);
+  const displayName = [name, profile.chineseName].filter(Boolean).join(" ");
+  setText("footer-name", displayName);
+  const englishName = element("span", "profile-name-en", name);
+  englishName.lang = "en";
   const heading = byId("profile-name");
-  heading.replaceChildren(element("span", "profile-english-name", name));
-  if (profile.chineseName && profile.chineseName !== name) {
-    const chineseName = element("span", "profile-chinese-name", profile.chineseName);
+  heading.replaceChildren(englishName);
+  if (profile.chineseName) {
+    const chineseName = element("span", "profile-name-zh", profile.chineseName);
     chineseName.lang = "zh-CN";
-    heading.append(document.createTextNode(" "), chineseName);
+    heading.append(" ", chineseName);
   }
-  if (name) document.title = name + " · Academic Homepage";
-  const affiliation = byId("profile-affiliation");
-  setText("profile-role", affiliation ? profile.role : [profile.role, profile.affiliation].filter(Boolean).join(" · "));
-  if (affiliation) {
-    affiliation.append(link(profile.affiliation, profile.affiliationUrl) || document.createTextNode(profile.affiliation || ""));
-    affiliation.hidden = !profile.affiliation;
-  }
+  document.title = `${displayName} · ${ui.pageTitle}`;
 
   const portrait = byId("portrait");
   const portraitUrl = imageSource(profile.avatar);
   const initials = name.split(/\s+/u).slice(0, 2).map((part) => Array.from(part)[0] || "").join("").toUpperCase();
   const fallback = element("span", "portrait-placeholder", initials || "—");
   fallback.setAttribute("role", "img");
-  fallback.setAttribute("aria-label", "Portrait unavailable");
+  fallback.setAttribute("aria-label", ui.portraitUnavailable);
   if (portraitUrl) {
     const image = element("img");
-    image.alt = profile.avatarAlt || "Portrait of " + name;
-    image.addEventListener("error", () => portrait.replaceChildren(fallback), { once: true });
+    image.alt = profile.avatarAlt || ui.portrait(displayName);
+    image.addEventListener("error", () => {
+      if (portrait.contains(image)) portrait.replaceChildren(fallback);
+    }, { once: true });
     image.src = portraitUrl;
     portrait.replaceChildren(image);
   } else {
     portrait.replaceChildren(fallback);
   }
 
-  for (const paragraph of entries(profile.bio)) byId("bio").append(element("p", "", paragraph));
+  // 简介中的 {affiliation} 会显示为可点击的学校名称。
+  const bioParagraphs = entries(profile.bio).map((paragraph) => {
+    const [before, after] = paragraph.split("{affiliation}");
+    const line = element("p", "", before);
+    if (after !== undefined) line.append(link(profile.affiliation, profile.affiliationUrl) || profile.affiliation || "", after);
+    return line;
+  });
+  byId("bio").replaceChildren(...bioParagraphs);
   const interests = byId("research-interests");
   if (interests) {
-    for (const term of entries(profile.interests)) interests.append(element("li", "interest-tag", term));
+    interests.replaceChildren(...entries(profile.interests).map((term) => element("li", "interest-tag", term)));
     interests.hidden = !interests.childElementCount;
     const interestsHeading = byId("research-heading");
     if (interestsHeading) interestsHeading.hidden = interests.hidden;
   }
 
   const links = byId("profile-links");
+  links.replaceChildren();
   const email = typeof profile.email === "string" ? profile.email.trim() : "";
   const channels = [...entries(profile.links)];
   if (email && !channels.some((channel) => /^mailto:/i.test(channel.url || ""))) {
-    channels.unshift({ label: "Email", url: "mailto:" + email });
+    channels.unshift({ label: ui.email, url: "mailto:" + email });
   }
   for (const { label, url } of channels) {
     const anchor = link(label, url, "profile-link");
@@ -671,11 +803,11 @@ function renderProfile(profile, data) {
     links.append(anchor);
   }
   links.hidden = !links.childElementCount;
-  setText("last-updated", data.updated ? "Last updated " + data.updated : "");
+  setText("last-updated", data.updated ? ui.lastUpdated(data.updated) : "");
   setText("footer-year", /^\d{4}/.test(data.updated || "") ? data.updated.slice(0, 4) : new Date().getFullYear());
 }
 
-function renderNews(items) {
+function renderNews(items, ui, listenerOptions) {
   const list = byId("news-list");
   const button = byId("news-toggle");
   let expanded = false;
@@ -683,13 +815,13 @@ function renderNews(items) {
 
   function render() {
     list.replaceChildren();
-    if (!rows.length) list.append(element("li", "news-item", "No news listed yet."));
+    if (!rows.length) list.append(element("li", "news-item", ui.noNews));
     for (const item of rows.slice(0, expanded ? rows.length : 5)) {
       const row = element("li", "news-item");
       if (item.date) {
         const iso = String(item.date).replaceAll(".", "-");
         const yearMonth = iso.match(/^(\d{4})-(\d{2})(?:-\d{2})?$/);
-        const date = element("time", "news-date", yearMonth ? "[" + yearMonth[2] + "/" + yearMonth[1] + "]" : item.date);
+        const date = element("time", "news-date", yearMonth ? ui.newsDate(yearMonth[1], yearMonth[2]) : item.date);
         if (yearMonth) date.dateTime = iso;
         row.append(date);
       }
@@ -699,13 +831,13 @@ function renderNews(items) {
       list.append(row);
     }
     button.hidden = rows.length <= 5;
-    button.textContent = expanded ? "Show less" : "Show more";
+    button.textContent = expanded ? ui.showLess : ui.showMore;
     button.setAttribute("aria-expanded", String(expanded));
   }
   button.addEventListener("click", () => {
     expanded = !expanded;
     render();
-  });
+  }, listenerOptions);
   render();
 }
 
@@ -733,11 +865,11 @@ async function copyCitation(text) {
   }
 }
 
-function citation(bibtex) {
+function citation(bibtex, ui) {
   const details = element("details", "publication-citation");
   const summary = element("summary", "publication-link", "BibTeX");
   const body = element("div", "publication-bibtex");
-  const copy = element("button", "bibtex-copy", "Copy");
+  const copy = element("button", "bibtex-copy", ui.copy);
   const code = element("pre");
   const feedback = element("span", "bibtex-feedback");
   let timer;
@@ -748,23 +880,23 @@ function citation(bibtex) {
   copy.addEventListener("click", async () => {
     clearTimeout(timer);
     const copied = await copyCitation(bibtex);
-    copy.textContent = copied ? "Copied!" : "Copy";
-    feedback.textContent = copied ? "" : "Copy unavailable. Select the citation text to copy it.";
-    if (copied) timer = setTimeout(() => { copy.textContent = "Copy"; }, 2000);
+    copy.textContent = copied ? ui.copied : ui.copy;
+    feedback.textContent = copied ? "" : ui.copyFailed;
+    if (copied) timer = setTimeout(() => { copy.textContent = ui.copy; }, 2000);
   });
   body.append(copy, code, feedback);
   details.append(summary, body);
   return details;
 }
 
-function publicationRow(item) {
+function publicationRow(item, ui) {
   const row = element("li", "publication-row");
   const media = element("div", "publication-media");
   const imageUrl = imageSource(item.teaser);
-  const placeholder = () => element("div", "publication-placeholder", "Figure unavailable");
+  const placeholder = () => element("div", "publication-placeholder", ui.figureUnavailable);
   if (imageUrl) {
     const image = element("img");
-    image.alt = item.teaserAlt || "Illustration for " + item.title;
+    image.alt = item.teaserAlt || ui.figure(item.title);
     image.loading = "lazy";
     image.addEventListener("error", () => media.replaceChildren(placeholder()), { once: true });
     image.src = imageUrl;
@@ -794,20 +926,20 @@ function publicationRow(item) {
   if (meta) content.append(element("p", "publication-meta", meta));
 
   const resources = element("div", "publication-links");
-  for (const [field, label] of [["paper", "Paper"], ["project", isProject ? "Demo" : "Project Page"], ["code", "Code"], ["video", "Video"]]) {
+  for (const [field, label] of [["paper", ui.paper], ["project", isProject ? ui.demo : ui.project], ["code", ui.code], ["video", ui.video]]) {
     const anchor = link(label, item.links?.[field], "publication-link");
     if (!anchor) continue;
     if (resources.childElementCount) resources.append(element("span", "link-separator", "/"));
     resources.append(anchor);
   }
-  if (item.bibtex) resources.append(citation(item.bibtex));
+  if (item.bibtex) resources.append(citation(item.bibtex, ui));
   if (resources.childElementCount) content.append(resources);
   if (item.summary) content.append(element("p", "publication-summary", item.summary));
   row.append(media, content);
   return row;
 }
 
-function initPublications(items) {
+function initPublications(items, ui, listenerOptions) {
   const publications = entries(items).filter((item) => item.type !== "project");
   const list = byId("publication-list");
   const filters = byId("publication-filters");
@@ -818,8 +950,17 @@ function initPublications(items) {
   const initialSelection = publications.some((item) => item.selected) ? "selected" : "all";
   let selection = initialSelection;
   let topic = "";
+  filters.querySelector(".publication-selection")?.remove();
+  tagList.replaceChildren();
+  list.replaceChildren();
+  status.textContent = "";
+  search.value = "";
+  if (yearField) {
+    yearField.value = "";
+    Array.from(yearField.options).slice(1).forEach((option) => option.remove());
+  }
   // 复用成果节点，切换筛选条件后仍保留各条引用的展开状态。
-  const rowsByItem = new Map(publications.map((item) => [item, publicationRow(item)]));
+  const rowsByItem = new Map(publications.map((item) => [item, publicationRow(item, ui)]));
 
   if (!publications.length) {
     filters.hidden = true;
@@ -833,15 +974,12 @@ function initPublications(items) {
     return button;
   }
   // 精选、年份、主题和关键字使用同一份条目，可叠加筛选。
-  let selectionButtons = Array.from(filters.querySelectorAll("button[data-selection]"));
-  if (!selectionButtons.length) {
-    const group = element("div", "publication-selection filter-chips");
-    group.setAttribute("role", "group");
-    group.setAttribute("aria-label", "Publication selection");
-    group.append(chip("Selected", "selected", "selection"), chip("All", "all", "selection"));
-    filters.prepend(group);
-    selectionButtons = Array.from(group.querySelectorAll("button"));
-  }
+  const selectionButtons = [chip(ui.selected, "selected", "selection"), chip(ui.all, "all", "selection")];
+  const group = element("div", "publication-selection filter-chips");
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", ui.publicationSelection);
+  group.append(...selectionButtons);
+  filters.prepend(group);
   const topics = Array.from(new Set(publications.flatMap((item) => entries(item.tags)))).sort((first, second) => first.localeCompare(second));
   const tagButtons = topics.map((tag) => chip(tag, tag, "topic"));
   tagList.replaceChildren(...tagButtons);
@@ -856,7 +994,7 @@ function initPublications(items) {
     }
     const yearWrapper = yearField.closest(".filter-field");
     if (yearWrapper) yearWrapper.hidden = !years.length;
-    yearField.addEventListener("change", render);
+    yearField.addEventListener("change", render, listenerOptions);
   }
 
   function render() {
@@ -870,11 +1008,11 @@ function initPublications(items) {
     });
     for (const button of selectionButtons) button.setAttribute("aria-pressed", String(button.dataset.selection === selection));
     for (const button of tagButtons) button.setAttribute("aria-pressed", String(button.dataset.topic === topic));
-    status.textContent = results.length + " " + (results.length === 1 ? "publication" : "publications");
+    status.textContent = ui.publicationCount(results.length);
     list.replaceChildren(...results.map((item) => rowsByItem.get(item)));
     if (!results.length) {
       const empty = element("li", "publication-empty");
-      const reset = element("button", "filter-chip", "Reset filters");
+      const reset = element("button", "filter-chip", ui.reset);
       reset.type = "button";
       reset.addEventListener("click", () => {
         selection = "all";
@@ -884,23 +1022,23 @@ function initPublications(items) {
         render();
         search.focus();
       });
-      empty.append(element("p", "", "No results match these filters."), reset);
+      empty.append(element("p", "", ui.noResults), reset);
       list.append(empty);
     }
   }
 
   for (const button of selectionButtons) button.addEventListener("click", () => { selection = button.dataset.selection; render(); });
   for (const button of tagButtons) button.addEventListener("click", () => { topic = topic === button.dataset.topic ? "" : button.dataset.topic; render(); });
-  filters.addEventListener("submit", (event) => event.preventDefault());
-  search.addEventListener("input", render);
+  filters.addEventListener("submit", (event) => event.preventDefault(), listenerOptions);
+  search.addEventListener("input", render, listenerOptions);
   render();
 }
 
-function renderProjects(items, archiveUrl) {
+function renderProjects(items, archiveUrl, ui) {
   const list = byId("project-list");
   if (list) {
     const projects = entries(items).filter((item) => item.type === "project");
-    list.replaceChildren(...projects.map(publicationRow));
+    list.replaceChildren(...projects.map((project) => publicationRow(project, ui)));
     list.hidden = !projects.length;
   }
   const archive = byId("archive-link");
@@ -909,19 +1047,9 @@ function renderProjects(items, archiveUrl) {
   if (archive) archive.hidden = !href;
 }
 
-function renderExperience(experience, honors) {
-  const experienceList = byId("experience-list");
-  for (const item of entries(experience)) {
-    const row = element("li", "experience-item");
-    const body = element("div", "experience-content");
-    if (item.organization) body.append(element("h3", "", item.organization));
-    if (item.period) body.append(element("p", "experience-period", item.period));
-    if (item.role) body.append(element("p", "experience-role", item.role));
-    if (item.description) body.append(element("p", "experience-description", item.description));
-    row.append(body);
-    experienceList.append(row);
-  }
+function renderHonors(honors) {
   const honorsList = byId("honors-list");
+  honorsList.replaceChildren();
   for (const item of entries(honors)) {
     const row = element("li", "honor-item");
     const content = element("div");
@@ -945,19 +1073,70 @@ function renderExperience(experience, honors) {
 // 公开网址始终显示真实资料。示例只在本地显式开启。
 const localPage = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 const showDemo = localPage && new URLSearchParams(location.search).get("demo") === "1";
-const data = showDemo ? window.ACADEMIC_DATA?.demo : window.ACADEMIC_DATA?.real;
-if (data?.profile) {
-  document.documentElement.lang = showDemo ? "en" : "zh-CN";
-  const demoNotice = byId("demo-notice");
-  if (demoNotice) demoNotice.hidden = !showDemo;
-  renderProfile(data.profile, data);
-  renderNews(data.news);
-  initPublications(data.publications);
-  renderProjects(data.publications, data.archiveUrl);
-  renderExperience(data.experience, data.honors);
-} else {
-  setText("publication-status", "Academic data unavailable.");
+const languageStorageKey = "academic-homepage-language";
+const languageSwitch = byId("language-switch");
+const languageButtons = Array.from(languageSwitch.querySelectorAll("button[data-language]"));
+let currentLanguage;
+let renderListeners;
+
+function preferredLanguage() {
+  try {
+    return localStorage.getItem(languageStorageKey) === "zh-CN" ? "zh-CN" : "en";
+  } catch {
+    return "en";
+  }
 }
+
+function renderPage(language) {
+  if (language === currentLanguage) return;
+  currentLanguage = language;
+  const ui = localeText[language];
+  document.documentElement.lang = language;
+  for (const node of document.querySelectorAll("[data-ui-text]")) {
+    if (ui[node.dataset.uiText]) node.textContent = ui[node.dataset.uiText];
+  }
+  for (const node of document.querySelectorAll("[data-ui-label]")) {
+    node.setAttribute("aria-label", ui[node.dataset.uiLabel]);
+  }
+  for (const node of document.querySelectorAll("[data-ui-placeholder]")) {
+    node.placeholder = ui[node.dataset.uiPlaceholder];
+  }
+  document.querySelector('meta[name="description"]').content = ui.description;
+  for (const button of languageButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
+  }
+
+  const locales = window.ACADEMIC_DATA;
+  const data = showDemo ? locales?.demo : language === "zh-CN" ? locales?.zh : locales?.real;
+  if (!data?.profile) {
+    setText("publication-status", ui.unavailable);
+    return;
+  }
+  // 重绘前解绑旧的筛选和动态事件，避免往返切换后多次触发。
+  renderListeners?.abort();
+  renderListeners = new AbortController();
+  const listenerOptions = { signal: renderListeners.signal };
+  byId("demo-notice").hidden = !showDemo;
+  renderProfile(data.profile, data, ui);
+  renderNews(data.news, ui, listenerOptions);
+  initPublications(data.publications, ui, listenerOptions);
+  renderProjects(data.publications, data.archiveUrl, ui);
+  renderHonors(data.honors);
+}
+
+for (const button of languageButtons) {
+  button.addEventListener("click", () => {
+    const language = button.dataset.language;
+    renderPage(language);
+    try {
+      localStorage.setItem(languageStorageKey, language);
+    } catch {
+      // 某些本地文件或隐私模式不可用，仍可为当前打开的页面切换语言。
+    }
+  });
+}
+renderPage(preferredLanguage());
+languageSwitch.hidden = false;
 
 </script>
 </body>
