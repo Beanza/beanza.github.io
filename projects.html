@@ -4,19 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="JanKioDou 的精选项目，涵盖计算机视觉、AI 应用、数字服装与软件开发。">
-  <title>项目与课程作业 · JanKioDou</title>
+  <title>作品集 · JanKioDou</title>
   <style>
 :root {
   color-scheme: light;
-  --paper: #f7f5ef;
-  --ink: #20252c;
-  --muted: #535950;
-  --line: #cbc8be;
-  --night: #111921;
-  --night-light: #f6f2e9;
-  --night-muted: #d8d2c9;
-  --thread: #efb27d;
-  --link: #763925;
+  --paper: #f7f4ec;
+  --ink: #191817;
+  --muted: #56534d;
+  --line: #d8d2c5;
+  --orange: #f27c50;
+  --blue: #234795;
   --sans: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
   --serif: "Songti SC", "Noto Serif CJK SC", STSong, Georgia, serif;
 }
@@ -24,14 +21,22 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.66 var(--sans); }
-h1, h2, h3, h4, p { margin: 0; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.62 var(--sans); }
+h1, h2, h3, h4, p, figure { margin: 0; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 input, select, button { font: inherit; }
 button, select { cursor: pointer; }
-:focus-visible { outline: 2px solid #935339; outline-offset: 4px; }
-.frame { width: min(100% - 3.5rem, 76rem); margin-inline: auto; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.frame { width: min(calc(100% - 4.5rem), 74rem); margin-inline: auto; }
+.visually-hidden, .sr-only, .search-filter > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .skip-link {
   position: absolute;
@@ -39,176 +44,288 @@ button, select { cursor: pointer; }
   top: .5rem;
   left: .5rem;
   padding: .65rem 1rem;
-  border-radius: .25rem;
+  border-radius: .3rem;
   transform: translateY(calc(-100% - .75rem));
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--ink);
+  color: #fff;
 }
 .skip-link:focus { transform: none; }
 
-.site-header {
-  background: var(--night);
-  color: var(--night-light);
-  border-bottom: 1px solid #ffffff28;
-}
+.site-header { background: var(--paper); }
 .header-inner {
   display: flex;
-  min-height: 4.4rem;
+  min-height: 5.15rem;
   justify-content: space-between;
   align-items: center;
-  gap: .55rem 1.5rem;
-  padding-block: .6rem;
+  gap: .5rem 1rem;
+  padding-block: .55rem;
 }
-.wordmark { font: italic 700 clamp(1.2rem, 2.4vw, 1.58rem)/1 Georgia, serif; text-decoration: none; }
-.main-nav { display: flex; align-items: center; gap: clamp(.65rem, 2.7vw, 2rem); font-size: .88rem; }
-.main-nav a { color: var(--night-muted); text-decoration: none; white-space: nowrap; }
-.main-nav a:hover, .main-nav [aria-current] { color: var(--thread); text-decoration: underline; text-underline-offset: .35em; }
-.main-nav a:hover { text-decoration-style: solid; }
-.site-header :focus-visible, .portfolio-hero :focus-visible { outline-color: var(--thread); }
+.wordmark {
+  font: italic 750 clamp(1.16rem, 2.3vw, 1.55rem)/1 Georgia, serif;
+  text-decoration: none;
+}
+.main-nav {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: .1rem;
+  padding: .2rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fffdf8;
+}
+.main-nav a {
+  padding: .39rem .82rem;
+  border-radius: 999px;
+  font-size: .84rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.main-nav a:hover { background: #eee8db; }
+.main-nav [aria-current], .main-nav [aria-current]:hover { background: var(--ink); color: #fff; }
 
 .portfolio-hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: radial-gradient(ellipse at 100% 46%, #634333 0%, #2d2829 29%, var(--night) 70%);
-  color: var(--night-light);
+  border-radius: 1rem;
+  background: var(--orange);
 }
-.portfolio-hero::before {
+.project-drafting {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: repeating-linear-gradient(110deg, transparent 0 13px, #f1b98914 13px 14px);
-  mask-image: linear-gradient(90deg, transparent 20%, #000 100%);
+  width: 100%;
+  height: 100%;
+  opacity: .82;
   pointer-events: none;
-  content: "";
 }
-.project-drafting { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .83fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
   align-items: center;
-  gap: clamp(2rem, 6vw, 6rem);
-  padding-block: clamp(2.6rem, 5.3vw, 5.5rem);
+  gap: clamp(1.35rem, 5vw, 4rem);
+  min-height: 22rem;
+  padding: clamp(2.8rem, 5.4vw, 4.6rem) clamp(2rem, 6.4vw, 5.4rem);
 }
+.portfolio-hero .hero-inner.frame { width: 100%; }
+.hero-copy { position: relative; z-index: 1; }
 .hero-copy h1 {
-  font: 750 clamp(3.1rem, 7.1vw, 7.4rem)/1.02 var(--serif);
-  letter-spacing: -.075em;
-  text-wrap: balance;
+  font: 820 clamp(3.2rem, 6.2vw, 5rem)/1.09 var(--serif);
+  letter-spacing: -.06em;
 }
 .hero-copy p {
-  max-width: 36rem;
-  margin-block: clamp(1rem, 2.1vw, 1.75rem) 1.4rem;
-  color: var(--night-muted);
-  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  max-width: 31rem;
+  margin-block: .9rem clamp(1.45rem, 3vw, 2.15rem);
+  color: #301c15;
+  font-size: clamp(.96rem, 1.55vw, 1.19rem);
+  font-weight: 580;
 }
 .directory-link {
   display: inline-flex;
-  min-height: 2.75rem;
   align-items: center;
-  gap: .8rem;
-  padding: .55rem .8rem .55rem 1rem;
-  border-radius: .25rem;
-  color: #201a15;
-  background: var(--thread);
-  font-size: .9rem;
-  font-weight: 650;
+  gap: 1.15rem;
+  min-height: 2.8rem;
+  padding: .45rem 1.05rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 660;
+  font-size: .91rem;
   text-decoration: none;
 }
-.directory-link:hover { background: #f8c697; }
-
-.feature {
+.directory-link:hover { background: #fff8ed; color: var(--ink); }
+.hero-art {
   position: relative;
-  box-shadow: 0 .8rem 3rem #0003;
-  background: #151d24;
-  border: 1px solid #edbf9966;
-  border-radius: .6rem;
+  isolation: isolate;
+  justify-self: center;
+  width: min(90%, 20.5rem);
+  padding: .46rem;
+  transform: rotate(-7deg);
 }
-.feature-body { padding: clamp(1rem, 2.4vw, 1.6rem); }
-.feature-kicker { color: var(--thread); font-size: .79rem; }
-.feature-body h2 { margin-block: .22rem .26rem; font-size: clamp(1.35rem, 3vw, 2.15rem); line-height: 1.22; }
-.shortlist { list-style: none; margin: .9rem 0 0; padding: 0; }
-.shortlist li { padding-block: .75rem; border-top: 1px solid #edbf9933; }
-.shortlist li:last-child { padding-bottom: 0; }
-.shortlist a { color: var(--night-light); font-weight: 650; text-decoration: underline; text-decoration-color: #efb27d88; text-underline-offset: .2em; }
-.shortlist a:hover { color: var(--thread); text-decoration-color: currentColor; }
-.shortlist-meta { display: block; margin-top: .2rem; color: var(--night-muted); font-size: .83rem; line-height: 1.48; }
+.hero-art::before, .hero-art::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: .35rem;
+  pointer-events: none;
+  content: "";
+}
+.hero-art::before {
+  inset: .05rem -.8rem .22rem 1.4rem;
+  transform: rotate(14deg);
+  border: 1px solid #183878;
+  background: var(--blue);
+}
+.hero-art::after {
+  z-index: -2;
+  inset: .6rem -.6rem .2rem -.6rem;
+  transform: rotate(-8deg);
+  border: 1px solid #62361f;
+}
+.hero-art img {
+  width: 100%;
+  aspect-ratio: 1.17;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid #44392c;
+  border-radius: .27rem;
+  background: #f6f1e5;
+  box-shadow: .12rem .45rem 1rem #462b2237;
+}
+.hero-art figcaption {
+  position: absolute;
+  right: .75rem;
+  bottom: .75rem;
+  border: 1px solid #c9c0a9;
+  border-radius: .22rem;
+  background: #f9f3e6;
+  color: #302b23;
+  padding: .12rem .4rem;
+  font-size: .71rem;
+}
 
-.archive { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem); scroll-margin-top: 1.3rem; }
-.archive-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .7rem 1.4rem; flex-wrap: wrap; }
-.archive-heading h2 { font: 750 clamp(2rem, 4vw, 3.3rem)/1.15 var(--serif); letter-spacing: -.035em; }
-.project-result { color: var(--muted); font-size: .94rem; }
+.archive { padding-block: clamp(2.5rem, 5.5vw, 4.5rem) clamp(3rem, 7vw, 6rem); scroll-margin-top: 1rem; }
+.archive-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1rem; }
+.archive-heading h2 { font: 780 clamp(2rem, 4vw, 3.25rem)/1.14 var(--serif); letter-spacing: -.045em; }
+.project-result { color: var(--muted); font-size: .89rem; font-variant-numeric: tabular-nums; }
 .project-filters {
-  display: grid;
-  grid-template-columns: minmax(0, 420px) minmax(8.5rem, 12rem) auto;
-  align-items: end;
-  justify-content: start;
-  gap: .75rem 1.1rem;
-  margin-top: clamp(1rem, 2.7vw, 1.7rem);
-  padding-bottom: clamp(1.25rem, 3.2vw, 2rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem .8rem;
+  margin-top: 1.18rem;
+  padding-bottom: 1.15rem;
   border-bottom: 1px solid var(--line);
 }
-.project-filter { display: grid; min-width: 0; gap: .35rem; }
-.project-filter label { font-size: .82rem; font-weight: 650; }
-.project-filter input, .project-filter select, #clear-project-filters {
-  min-height: 2.65rem;
-  border: 1px solid #8d8b80;
-  border-radius: .3rem;
-  padding-inline: .7rem;
-  font-size: .94rem;
+.category-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .23rem;
+  min-width: 0;
+  margin-right: auto;
 }
-.project-filter input, .project-filter select { min-width: 0; width: 100%; background: #fffdfa; color: var(--ink); }
-.project-filter input::placeholder { color: #596057; }
-#clear-project-filters { background: transparent; color: var(--link); font-size: .83rem; }
-#clear-project-filters:hover { background: #eae3d7; }
+.category-tabs button, .search-filter input, #clear-project-filters {
+  min-height: 2.7rem;
+  border: 1px solid #a9a398;
+  border-radius: 999px;
+  padding-inline: .8rem;
+  color: var(--ink);
+  background: #fffdf8;
+  font-size: .88rem;
+}
+.category-tabs button { min-height: 2.42rem; border-color: transparent; background: transparent; font-weight: 670; white-space: nowrap; }
+.category-tabs button:hover { background: #ebe4d6; }
+.category-tabs button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.search-filter { display: grid; flex: 0 1 15.5rem; min-width: 0; }
+.search-filter input { width: 100%; min-width: 0; }
+.search-filter input::placeholder { color: #625e55; }
+#clear-project-filters { color: var(--blue); font-size: .81rem; }
+#clear-project-filters:hover { background: #e9edf8; }
 
+.project-group {
+  --group-ink: #234495;
+  --group-paper: #efeff6;
+  --group-line: #c9cde0;
+  margin-top: clamp(2.05rem, 5vw, 3.55rem);
+  scroll-margin-top: 1.25rem;
+}
+.project-group[data-category="设计与开发"] { --group-ink: #853b24; --group-paper: #f5e8df; --group-line: #e6cbbc; }
+.project-group[data-category="课程作业"] { --group-ink: #36584b; --group-paper: #e8eee4; --group-line: #cbd7c9; }
+.project-group-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .3rem .65rem;
+}
+.project-group-title {
+  display: inline-block;
+  border-left: .22rem solid var(--group-ink);
+  padding-left: .7rem;
+  color: var(--group-ink);
+  font-size: clamp(1.32rem, 2.4vw, 1.8rem);
+  line-height: 1.22;
+  letter-spacing: -.03em;
+}
+.project-group-count {
+  display: inline-block;
+  margin-inline: .07rem;
+  color: var(--group-ink);
+  font-size: .8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 .project-items {
-  list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: clamp(1rem, 3.2vw, 2rem) 0 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .72rem;
+  margin: .9rem 0 0;
   padding: 0;
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: .35rem;
-  background: var(--line);
+  list-style: none;
 }
 .project-item {
   min-width: 0;
-  padding: clamp(.85rem, 2.2vw, 1.35rem);
-  background: var(--paper);
+  scroll-margin-top: 1.2rem;
+  padding: clamp(.88rem, 2.2vw, 1.35rem);
+  border: 1px solid var(--group-line);
+  border-radius: .65rem;
+  background: var(--group-paper);
   overflow-wrap: anywhere;
-  scroll-margin-top: 1.3rem;
 }
-.project-item h3 { font-size: 1rem; line-height: 1.42; }
-.project-item:target { background: #f0e9de; }
-.project-item p { margin-top: .4rem; color: #3c433d; font-size: .92rem; }
-.project-item .project-meta { color: var(--muted); font-size: .78rem; }
-.project-item .project-links { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-top: .72rem; }
-.project-links a { color: var(--link); text-underline-offset: .18em; }
-.project-links a:hover { text-decoration-thickness: .14em; }
-.project-preview { width: 100%; margin-top: .7rem; border-radius: .22rem; }
+.project-item h4 { font-size: clamp(1.02rem, 1.7vw, 1.17rem); line-height: 1.38; font-weight: 730; }
+.project-item:target { outline: 2px solid var(--group-ink); outline-offset: 2px; }
+.project-item p { margin-top: .43rem; color: #383631; font-size: .91rem; }
+.project-item .project-meta { color: #524d46; font-size: .78rem; }
+.project-item .project-links { display: flex; flex-wrap: wrap; gap: .24rem 1rem; margin-top: .75rem; }
+.project-links a { color: var(--group-ink); font-weight: 620; text-underline-offset: .17em; }
+.project-links a:hover { text-decoration-thickness: .12em; }
+.project-item:has(.project-preview) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(5rem, 27%);
+  align-content: start;
+  column-gap: .9rem;
+}
+.project-item:has(.project-preview) > :not(.project-preview) { grid-column: 1; }
+.project-preview {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  width: 100%;
+  aspect-ratio: 1.15;
+  object-fit: cover;
+  border: 1px solid var(--group-line);
+  border-radius: .36rem;
+  background: #e9e1d4;
+}
 
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
 .footer-inner { display: flex; justify-content: space-between; gap: .5rem 1rem; padding-block: 1.35rem; }
-.footer-inner a { color: var(--link); text-underline-offset: .2em; }
+.footer-inner a { color: var(--blue); text-underline-offset: .2em; }
 
-@media (max-width: 920px) {
-  .project-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 660px) {
+@media (max-width: 730px) {
   .frame { width: calc(100% - 2rem); }
-  .header-inner { min-height: 3.7rem; }
-  .main-nav { font-size: .8rem; }
-  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
-  .hero-copy h1 { font-size: clamp(2.3rem, 8vw, 3.35rem); }
-  .hero-break { display: none; }
-  .hero-copy p { margin-bottom: 1rem; }
-  .project-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 8.6rem); }
-  #clear-project-filters { grid-column: -2; }
+  .header-inner { min-height: 4.35rem; }
+  .hero-inner { min-height: 0; gap: 1.1rem; padding: clamp(1.4rem, 5vw, 2.4rem); }
+  .hero-copy h1 { font-size: clamp(2.2rem, 7.5vw, 3.5rem); }
+  .hero-copy p { margin-block: .65rem 1rem; }
+  .hero-art { padding: .17rem; }
+  .hero-art::before { inset: .01rem -.45rem .25rem .5rem; }
+  .hero-art::after { inset: .18rem -.24rem .18rem -.3rem; }
 }
-@media (max-width: 440px) {
+@media (max-width: 520px) {
+  .main-nav a { padding-inline: .48rem; font-size: .77rem; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; padding: 1.6rem 1.45rem 2rem; }
+  .hero-art { width: min(79%, 15.8rem); justify-self: end; margin-right: .55rem; }
+  .hero-art img { aspect-ratio: 1.29; }
+  .category-tabs { flex-basis: 100%; }
+  .category-tabs button { padding-inline: .62rem; }
+  .search-filter { flex: 1 1 10.5rem; }
   .project-items { grid-template-columns: minmax(0, 1fr); }
+  .project-item:has(.project-preview) { column-gap: .65rem; }
+}
+@media (max-width: 350px) {
+  .header-inner { flex-wrap: wrap; align-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -226,32 +343,24 @@ button, select { cursor: pointer; }
       <a class="wordmark" href="./">JanKioDou</a>
       <nav class="main-nav" aria-label="主导航">
         <a href="./">学术主页</a>
-        <a href="./projects.html" aria-current="page">项目</a>
+        <a href="./projects.html" aria-current="page">作品集</a>
         <a class="github-nav" href="https://github.com/Beanza">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="portfolio-hero" aria-labelledby="portfolio-title">
+    <section class="portfolio-hero frame" aria-labelledby="portfolio-title">
       <canvas class="project-drafting" aria-hidden="true"></canvas>
-      <div class="frame hero-inner">
+      <div class="hero-inner">
         <div class="hero-copy">
-          <h1 id="portfolio-title">项目与<br class="hero-break">课程作业</h1>
-          <p>计算机视觉、AI 应用与数字服装。按岗位相关性、独立实现与验证结果排序。</p>
-          <a class="directory-link" href="#project-archive">浏览精选项目 <span aria-hidden="true">↓</span></a>
+          <h1 id="portfolio-title">作品集</h1>
+          <p>计算机视觉、数字服装与交互设计</p>
+          <a class="directory-link" href="#project-archive">浏览作品 <span aria-hidden="true">↘</span></a>
         </div>
-
-        <section class="feature feature-shortlist" aria-labelledby="project-feature-title">
-          <div class="feature-body">
-            <h2 id="project-feature-title">优先查看</h2>
-            <ul class="shortlist">
-              <li><a href="#single-view-reconstruction">单视角三维重建与高斯表示轻量化</a><span class="shortlist-meta">三维视觉 · 压缩对照实验</span></li>
-              <li><a href="#dou-face">dou-face 人脸识别与视频马赛克</a><span class="shortlist-meta">计算机视觉 · 视频隐私处理原型</span></li>
-              <li><a href="#editable-pattern-retrieval">可编辑纸样检索与重排</a><span class="shortlist-meta">数字服装 · 检索与几何验证</span></li>
-            </ul>
-          </div>
-        </section>
+        <figure class="hero-art">
+          <img src="./pattern-study.webp" width="700" height="680" alt="带有布纹方向和缝线的衣身与袖片纸样示意图" fetchpriority="high">
+        </figure>
       </div>
     </section>
 
@@ -261,19 +370,22 @@ button, select { cursor: pointer; }
         <p class="project-result" id="project-result" role="status"></p>
       </div>
       <form class="project-filters" id="project-filters" role="search" aria-label="项目筛选" hidden>
+        <div class="category-tabs" role="group" aria-label="按项目分类">
+          <button type="button" data-project-category="" aria-pressed="true">全部</button>
+          <button type="button" data-project-category="研究" aria-pressed="false">研究</button>
+          <button type="button" data-project-category="设计与开发" aria-pressed="false">设计与开发</button>
+          <button type="button" data-project-category="课程作业" aria-pressed="false">课程作业</button>
+        </div>
         <div class="project-filter search-filter">
           <label for="project-search">搜索项目</label>
-          <input id="project-search" type="search" placeholder="名称、主题或课程" autocomplete="off">
+          <input id="project-search" type="search" placeholder="搜索项目、主题或课程" autocomplete="off">
         </div>
-        <div class="project-filter category-filter">
-          <label for="project-category">分类</label>
-          <select id="project-category">
-            <option value="">全部分类</option>
-            <option value="研究">研究</option>
-            <option value="设计与开发">设计与开发</option>
-            <option value="课程作业">课程作业</option>
-          </select>
-        </div>
+        <select id="project-category" hidden>
+          <option value="">全部分类</option>
+          <option value="研究">研究</option>
+          <option value="设计与开发">设计与开发</option>
+          <option value="课程作业">课程作业</option>
+        </select>
         <button type="button" id="clear-project-filters" hidden>清除筛选</button>
       </form>
       <div id="project-catalog"></div>
@@ -288,7 +400,7 @@ button, select { cursor: pointer; }
     </div>
   </footer>
 <script>
-// 按招聘展示优先级维护此列表。分类与关键词筛选会保留该顺序。
+// 按招聘展示优先级维护此列表。每个分类内按此顺序展示。
 window.PROJECTS = [
   {
     "title": "单视角三维重建与高斯表示轻量化",
@@ -337,6 +449,8 @@ window.PROJECTS = [
     "year": 2026,
     "status": "已公开",
     "summary": "以 1917 年北京前门西草市为背景的服装主题网页叙事游戏，包含裁衣、试身和舞台演出。",
+    "image": "./yizhuang.webp",
+    "imageAlt": "《衣庄：西草市》的开场街巷与城楼",
     "links": [
       {
         "label": "项目详情",
@@ -455,6 +569,7 @@ function prepareCatalog() {
   const filters = document.querySelector("#project-filters");
   const search = document.querySelector("#project-search");
   const category = document.querySelector("#project-category");
+  const categoryButtons = document.querySelectorAll("[data-project-category]");
   const catalog = document.querySelector("#project-catalog");
   const result = document.querySelector("#project-result");
 
@@ -465,45 +580,71 @@ function prepareCatalog() {
 
   const normalize = (value) => String(value ?? "").normalize("NFKC").toLocaleLowerCase();
   const entries = window.PROJECTS.filter((project) => project?.title && project?.summary);
-  const list = document.createElement("ol");
-  list.className = "project-items";
-  list.setAttribute("role", "list");
-  // 数据顺序就是求职展示顺序，筛选只改变条目的可见性。
-  const projects = entries.map((project) => {
-    const row = renderProject(project);
-    list.append(row);
-    const searchable = normalize([project.title, project.category, project.summary,
-      project.course, project.status, project.year].filter(Boolean).join(" "));
-    return { row, searchable, category: project.category };
+  const groups = [
+    { name: "研究", id: "research-projects" },
+    { name: "设计与开发", id: "design-projects" },
+    { name: "课程作业", id: "course-projects" },
+  ].map(({ name, id }) => {
+    const section = document.createElement("section");
+    section.className = "project-group";
+    section.id = id;
+    section.dataset.category = name;
+
+    const heading = document.createElement("header");
+    heading.className = "project-group-heading";
+    const title = projectElement("h3", "project-group-title", name);
+    title.id = `${id}-title`;
+    section.setAttribute("aria-labelledby", title.id);
+    const count = projectElement("p", "project-group-count", "");
+    heading.append(title, count);
+
+    const list = document.createElement("ol");
+    list.className = "project-items";
+    list.setAttribute("role", "list");
+    // 每组沿用目录中的项目优先级，筛选只改变可见性。
+    const projects = entries.filter((project) => project.category === name).map((project) => {
+      const row = renderProject(project);
+      list.append(row);
+      const searchable = normalize([project.title, project.category, project.summary,
+        project.course, project.status, project.year].filter(Boolean).join(" "));
+      return { row, searchable };
+    });
+    section.append(heading, list);
+    catalog.append(section);
+    return { name, section, count, projects };
   });
-  catalog.append(list);
 
   function updateFilters() {
     const terms = normalize(search.value).trim().split(/\s+/u).filter(Boolean);
     const selectedCategory = category.value;
     let visibleCount = 0;
 
-    for (const { row, searchable, category: projectCategory } of projects) {
-      const visible = (!selectedCategory || selectedCategory === projectCategory)
-        && terms.every((term) => searchable.includes(term));
-      row.hidden = !visible;
-      visibleCount += Number(visible);
+    for (const button of categoryButtons) {
+      button.setAttribute("aria-pressed", String(button.dataset.projectCategory === selectedCategory));
     }
 
-    list.hidden = visibleCount === 0;
+    for (const { name, section, count, projects } of groups) {
+      let matchingCount = 0;
+      const categoryMatches = !selectedCategory || selectedCategory === name;
+      for (const { row, searchable } of projects) {
+        const visible = categoryMatches && terms.every((term) => searchable.includes(term));
+        row.hidden = !visible;
+        matchingCount += Number(visible);
+      }
+      count.textContent = `${matchingCount} 项`;
+      section.hidden = matchingCount === 0;
+      visibleCount += matchingCount;
+    }
     result.textContent = visibleCount ? `${visibleCount} 项` : "没有符合条件的项目。";
   }
 
   filters.addEventListener("submit", (event) => event.preventDefault());
   search.addEventListener("input", updateFilters);
   category.addEventListener("change", updateFilters);
-  for (const link of document.querySelectorAll('.shortlist a[href^="#"]')) {
-    link.addEventListener("click", () => {
-      const target = document.getElementById(link.hash.slice(1));
-      if (!target?.hidden) return;
-      search.value = "";
-      category.value = "";
-      search.dispatchEvent(new Event("input", { bubbles: true }));
+  for (const button of categoryButtons) {
+    button.addEventListener("click", () => {
+      category.value = button.dataset.projectCategory;
+      category.dispatchEvent(new Event("change", { bubbles: true }));
     });
   }
   filters.hidden = false;
@@ -532,9 +673,9 @@ function renderProject(project) {
     row.id = project.id;
     row.tabIndex = -1;
   }
-  row.append(projectElement("h3", "", project.title));
+  row.append(projectElement("h4", "", project.title));
 
-  const meta = [project.category, project.course, project.year, project.status].filter(Boolean).join(" · ");
+  const meta = [project.course, project.year, project.status].filter(Boolean).join(" · ");
   if (meta) row.append(projectElement("p", "project-meta", meta));
   row.append(projectElement("p", "", project.summary));
 
@@ -543,7 +684,7 @@ function renderProject(project) {
     const image = document.createElement("img");
     image.className = "project-preview";
     image.src = source;
-    image.alt = "";
+    image.alt = project.imageAlt ?? "";
     image.loading = "lazy";
     row.append(image);
   }
@@ -563,7 +704,7 @@ function renderProject(project) {
 
 function prepareDraftingCanvas() {
   const canvas = document.querySelector(".project-drafting");
-  const context = canvas.getContext("2d");
+  const context = canvas?.getContext("2d");
   if (!context) return;
 
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
