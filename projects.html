@@ -3,95 +3,323 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="试玩《衣庄：西草市》，了解制衣铺故事中的裁衣、试身和舞台演出，并浏览 Beanza 的项目目录。">
-  <title>衣庄：西草市与项目目录 · Beanza</title>
-  <link rel="stylesheet" href="./archive.css">
-  <link rel="stylesheet" href="./projects.css?v=20261211-2">
-  <link rel="stylesheet" href="./project-showcase.css">
+  <meta name="description" content="JanKioDou 的项目与课程作业目录，涵盖服装纸样、仿真、交互开发与课程实验。">
+  <title>项目与课程作业 · JanKioDou</title>
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f7f5ef;
+  --ink: #20252c;
+  --muted: #535950;
+  --line: #cbc8be;
+  --night: #111921;
+  --night-light: #f6f2e9;
+  --night-muted: #d8d2c9;
+  --thread: #efb27d;
+  --link: #763925;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "Songti SC", "Noto Serif CJK SC", STSong, Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.66 var(--sans); }
+h1, h2, h3, h4, p { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+input, select, button { font: inherit; }
+button, select { cursor: pointer; }
+:focus-visible { outline: 2px solid #935339; outline-offset: 4px; }
+.frame { width: min(100% - 3.5rem, 76rem); margin-inline: auto; }
+
+.skip-link {
+  position: absolute;
+  z-index: 5;
+  top: .5rem;
+  left: .5rem;
+  padding: .65rem 1rem;
+  border-radius: .25rem;
+  transform: translateY(calc(-100% - .75rem));
+  background: var(--paper);
+  color: var(--ink);
+}
+.skip-link:focus { transform: none; }
+
+.site-header {
+  background: var(--night);
+  color: var(--night-light);
+  border-bottom: 1px solid #ffffff28;
+}
+.header-inner {
+  display: flex;
+  min-height: 4.4rem;
+  justify-content: space-between;
+  align-items: center;
+  gap: .55rem 1.5rem;
+  padding-block: .6rem;
+}
+.wordmark { font: italic 700 clamp(1.2rem, 2.4vw, 1.58rem)/1 Georgia, serif; text-decoration: none; }
+.main-nav { display: flex; align-items: center; gap: clamp(.65rem, 2.7vw, 2rem); font-size: .88rem; }
+.main-nav a { color: var(--night-muted); text-decoration: none; white-space: nowrap; }
+.main-nav a:hover, .main-nav [aria-current] { color: var(--thread); text-decoration: underline; text-underline-offset: .35em; }
+.main-nav a:hover { text-decoration-style: solid; }
+.site-header :focus-visible, .portfolio-hero :focus-visible { outline-color: var(--thread); }
+
+.portfolio-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 100% 46%, #634333 0%, #2d2829 29%, var(--night) 70%);
+  color: var(--night-light);
+}
+.portfolio-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-linear-gradient(110deg, transparent 0 13px, #f1b98914 13px 14px);
+  mask-image: linear-gradient(90deg, transparent 20%, #000 100%);
+  pointer-events: none;
+  content: "";
+}
+.project-drafting { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .83fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(2.6rem, 5.3vw, 5.5rem);
+}
+.hero-copy h1 {
+  font: 750 clamp(3.1rem, 7.1vw, 7.4rem)/1.02 var(--serif);
+  letter-spacing: -.075em;
+  text-wrap: balance;
+}
+.hero-copy p {
+  max-width: 36rem;
+  margin-block: clamp(1rem, 2.1vw, 1.75rem) 1.4rem;
+  color: var(--night-muted);
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+}
+.directory-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: .8rem;
+  padding: .55rem .8rem .55rem 1rem;
+  border-radius: .25rem;
+  color: #201a15;
+  background: var(--thread);
+  font-size: .9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.directory-link:hover { background: #f8c697; }
+
+.feature {
+  position: relative;
+  box-shadow: 0 .8rem 3rem #0003;
+  background: #151d24;
+  border: 1px solid #edbf9966;
+  border-radius: .6rem;
+}
+.feature-image { display: block; border-radius: .52rem .52rem 0 0; overflow: hidden; }
+.feature-image img { width: 100%; aspect-ratio: 16/8; object-fit: cover; }
+.feature-body { padding: clamp(1rem, 2.4vw, 1.6rem); }
+.feature-kicker { color: var(--thread); font-size: .79rem; }
+.feature-body h2 { margin-block: .22rem .26rem; font-size: clamp(1.35rem, 3vw, 2.15rem); line-height: 1.22; }
+.feature-body h2 a { text-decoration: none; }
+.feature-body h2 a:hover { text-decoration: underline; text-underline-offset: .16em; }
+.feature-body h2 + p { color: var(--night-muted); font-size: .92rem; }
+.feature-actions { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; margin-top: .8rem; }
+.feature-actions a { color: var(--thread); text-decoration: none; font-size: .88rem; }
+.feature-actions a:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+.archive { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem); scroll-margin-top: 1.3rem; }
+.archive-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .7rem 1.4rem; flex-wrap: wrap; }
+.archive-heading h2 { font: 750 clamp(2rem, 4vw, 3.3rem)/1.15 var(--serif); letter-spacing: -.035em; }
+.project-result { color: var(--muted); font-size: .94rem; }
+.project-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(8.5rem, 12rem) auto;
+  align-items: end;
+  justify-content: start;
+  gap: .75rem 1.1rem;
+  margin-top: clamp(1rem, 2.7vw, 1.7rem);
+  padding-bottom: clamp(1.25rem, 3.2vw, 2rem);
+  border-bottom: 1px solid var(--line);
+}
+.project-filter { display: grid; min-width: 0; gap: .35rem; }
+.project-filter label { font-size: .82rem; font-weight: 650; }
+.project-filter input, .project-filter select, #clear-project-filters {
+  min-height: 2.65rem;
+  border: 1px solid #8d8b80;
+  border-radius: .3rem;
+  padding-inline: .7rem;
+  font-size: .94rem;
+}
+.project-filter input, .project-filter select { min-width: 0; width: 100%; background: #fffdfa; color: var(--ink); }
+.project-filter input::placeholder { color: #596057; }
+#clear-project-filters { background: transparent; color: var(--link); font-size: .83rem; }
+#clear-project-filters:hover { background: #eae3d7; }
+
+.project-category { margin-top: clamp(1.8rem, 4.6vw, 3.6rem); }
+.project-category-title { margin-bottom: .9rem; padding-left: .8rem; border-left: .22rem solid #a65e42; font-size: 1.25rem; line-height: 1.25; }
+.project-items {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--line);
+}
+.project-item {
+  min-width: 0;
+  padding: clamp(.85rem, 2.2vw, 1.35rem);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.project-item h4 { font-size: 1rem; line-height: 1.42; }
+.project-item p { margin-top: .4rem; color: #3c433d; font-size: .92rem; }
+.project-item .project-meta { color: var(--muted); font-size: .78rem; }
+.project-item .project-links { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-top: .72rem; }
+.project-links a { color: var(--link); text-underline-offset: .18em; }
+.project-links a:hover { text-decoration-thickness: .14em; }
+.project-preview { width: 100%; margin-top: .7rem; border-radius: .22rem; }
+
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
+.footer-inner { display: flex; justify-content: space-between; gap: .5rem 1rem; padding-block: 1.35rem; }
+.footer-inner a { color: var(--link); text-underline-offset: .2em; }
+
+@media (max-width: 920px) {
+  .project-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 660px) {
+  .frame { width: calc(100% - 2rem); }
+  .header-inner { min-height: 3.7rem; }
+  .main-nav { font-size: .8rem; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
+  .hero-copy h1 { font-size: clamp(2.3rem, 8vw, 3.35rem); }
+  .hero-break { display: none; }
+  .hero-copy p { margin-bottom: 1rem; }
+  .feature-image img { aspect-ratio: 16/7; }
+  .project-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 8.6rem); }
+  #clear-project-filters { grid-column: -2; }
+}
+@media (max-width: 440px) {
+  .project-items { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+</style>
   <script src="./coursework.js" defer></script>
   <script src="./catalog.js" defer></script>
   <script src="./projects.js?v=20261211-2" defer></script>
+  
 </head>
-<body class="portfolio">
-  <a class="skip-link" href="#main-content">跳到项目内容</a>
+<body id="top">
+  <a class="skip-link" href="#project-archive">跳到作品目录</a>
   <header class="site-header">
-    <div class="shell header-inner">
-      <a class="wordmark" href="./">Beanza</a>
-      <nav aria-label="主导航">
-        <a href="./">主页</a>
+    <div class="frame header-inner">
+      <a class="wordmark" href="./">JanKioDou</a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="./">学术主页</a>
         <a href="./projects.html" aria-current="page">项目</a>
-        <a href="#project-archive">项目目录</a>
+        <a class="github-nav" href="https://github.com/Beanza">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
-      <a class="portfolio-github" href="https://github.com/Beanza">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
-  <main id="main-content">
-    <article id="yizhuang" class="project-showcase" aria-labelledby="yizhuang-title">
-      <header class="project-heading showcase-hero">
-        <canvas class="project-drafting" aria-hidden="true"></canvas>
-        <div class="shell showcase-intro">
-          <p class="showcase-type">网页叙事游戏</p>
-          <h1 id="yizhuang-title" class="page-heading">衣庄：西草市</h1>
-          <p class="showcase-byline"><a href="https://github.com/Beanza">Beanza</a></p>
-          <p class="showcase-setting">1917 年冬 · 北京前门西草市</p>
-          <nav class="showcase-actions" aria-label="作品链接">
-            <a class="showcase-pill" href="https://beanza.github.io/yizhuang-game/">在线试玩</a>
-            <a class="showcase-pill" href="https://github.com/Beanza/yizhuang-game">查看源码</a>
-            <a class="showcase-pill showcase-pill--secondary" href="#project-archive">浏览项目目录</a>
-          </nav>
+  <main>
+    <section class="portfolio-hero" aria-labelledby="portfolio-title">
+      <canvas class="project-drafting" aria-hidden="true"></canvas>
+      <div class="frame hero-inner">
+        <div class="hero-copy">
+          <h1 id="portfolio-title">项目与<br class="hero-break">课程作业</h1>
+          <p>从服装纸样生成与仿真，到网页游戏与课程实验。</p>
+          <a class="directory-link" href="#project-archive">浏览全部项目 <span aria-hidden="true">↓</span></a>
         </div>
-      </header>
 
-      <figure class="shell showcase-teaser">
-        <img src="./yizhuang.webp" width="1672" height="941" alt="《衣庄：西草市》开场画面中的街巷与城楼">
-        <figcaption>游戏开场画面 · 西草市街景</figcaption>
-      </figure>
+        <article class="feature" aria-labelledby="project-feature-title">
+          <a href="./projects/yizhuang/" class="feature-image" aria-label="查看《衣庄：西草市》项目详情">
+            <img src="./yizhuang.webp" width="1672" height="941" alt="《衣庄：西草市》开场画面中的街巷与城楼" fetchpriority="high">
+          </a>
+          <div class="feature-body">
+            <p class="feature-kicker">代表作品 · 网页叙事游戏</p>
+            <h2 id="project-feature-title"><a href="./projects/yizhuang/">衣庄：西草市</a></h2>
+            <p>在 1917 年冬的北京西草市，跟随故事完成裁衣、试身与演出。</p>
+            <div class="feature-actions">
+              <a href="./projects/yizhuang/">项目详情 <span aria-hidden="true">→</span></a>
+              <a href="https://beanza.github.io/yizhuang-game/">在线试玩 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <section class="showcase-summary" id="overview" aria-labelledby="overview-title">
-        <div class="showcase-reading">
-          <h2 id="overview-title">作品简介</h2>
-          <p>一张急帖送到西草市的制衣铺，玩家得赶在开锣前完成一身舞衣。《衣庄：西草市》把裁衣、试身和舞台演出编入同一条故事线，让玩家动手完成舞衣，也看到它在台上的样子。</p>
-        </div>
-      </section>
-
-      <section class="shell showcase-method" id="gameplay" aria-labelledby="gameplay-title">
-        <h2 id="gameplay-title">互动流程</h2>
-        <ol class="showcase-steps">
-          <li><h3>裁衣</h3><p>在 3D 裁衣案上完成裁衣操作。</p></li>
-          <li><h3>试身</h3><p>请周师傅试身，完成制衣铺的第一章。</p></li>
-          <li><h3>演出</h3><p>拖动绸带，跟随四拍节奏完成舞台动作。</p></li>
-        </ol>
-      </section>
-    </article>
-
-    <div class="shell projects-main">
-      <section class="project-index" id="project-archive" aria-labelledby="index-title">
+    <section class="frame archive" id="project-archive" aria-labelledby="index-title" tabindex="-1">
+      <div class="archive-heading">
         <h2 id="index-title">全部项目</h2>
-        <form class="project-filters" id="project-filters" role="search" aria-label="项目筛选" hidden>
-          <div class="project-filter">
-            <label for="project-search">搜索项目</label>
-            <input id="project-search" type="search" placeholder="名称、主题或课程" autocomplete="off">
-          </div>
-          <div class="project-filter">
-            <label for="project-category">分类</label>
-            <select id="project-category">
-              <option value="">全部分类</option>
-              <option value="研究">研究</option>
-              <option value="设计与开发">设计与开发</option>
-              <option value="课程作业">课程作业</option>
-            </select>
-          </div>
-        </form>
         <p class="project-result" id="project-result" role="status"></p>
-        <div id="project-catalog"></div>
-        <noscript><p>启用 JavaScript 后可以查看和筛选全部项目。</p></noscript>
-      </section>
-    </div>
+      </div>
+      <form class="project-filters" id="project-filters" role="search" aria-label="项目筛选" hidden>
+        <div class="project-filter search-filter">
+          <label for="project-search">搜索项目</label>
+          <input id="project-search" type="search" placeholder="名称、主题或课程" autocomplete="off">
+        </div>
+        <div class="project-filter category-filter">
+          <label for="project-category">分类</label>
+          <select id="project-category">
+            <option value="">全部分类</option>
+            <option value="研究">研究</option>
+            <option value="设计与开发">设计与开发</option>
+            <option value="课程作业">课程作业</option>
+          </select>
+        </div>
+        <button type="button" id="clear-project-filters" hidden>清除筛选</button>
+      </form>
+      <div id="project-catalog"></div>
+      <noscript><p>启用 JavaScript 后可以查看和筛选全部项目。</p></noscript>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="shell">Beanza</div>
+    <div class="frame footer-inner">
+      <span>© 2026 JanKioDou</span>
+      <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+    </div>
   </footer>
+<script>
+"use strict";
+
+// 目录和筛选由既有项目脚本维护。清除按钮复用原来的筛选事件。
+(() => {
+  const filters = document.getElementById("project-filters");
+  const search = document.getElementById("project-search");
+  const category = document.getElementById("project-category");
+  const clear = document.getElementById("clear-project-filters");
+
+  function updateClear() {
+    clear.hidden = !search.value.trim() && !category.value;
+  }
+
+  filters.addEventListener("input", updateClear);
+  filters.addEventListener("change", updateClear);
+  clear.addEventListener("click", () => {
+    search.value = "";
+    category.value = "";
+    search.dispatchEvent(new Event("input", { bubbles: true }));
+    search.focus();
+  });
+  updateClear();
+})();
+
+</script>
 </body>
 </html>
