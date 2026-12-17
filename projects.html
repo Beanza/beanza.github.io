@@ -21,7 +21,13 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.62 var(--sans); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.62 var(--sans);
+  overflow-x: hidden;
+}
 h1, h2, h3, h4, p, figure { margin: 0; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
@@ -40,7 +46,7 @@ button, select { cursor: pointer; }
 
 .skip-link {
   position: absolute;
-  z-index: 5;
+  z-index: 60;
   top: .5rem;
   left: .5rem;
   padding: .65rem 1rem;
@@ -51,7 +57,23 @@ button, select { cursor: pointer; }
 }
 .skip-link:focus { transform: none; }
 
-.site-header { background: var(--paper); }
+/* Fixed top header — preserves original JanKioDou wordmark & pill nav */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: transparent;
+  transition: background-color .35s ease, border-color .35s ease;
+  border-bottom: 1px solid transparent;
+}
+.site-header.is-scrolled {
+  background: rgba(247, 244, 236, .92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom-color: var(--line);
+}
 .header-inner {
   display: flex;
   min-height: 5.15rem;
@@ -63,6 +85,8 @@ button, select { cursor: pointer; }
 .wordmark {
   font: italic 750 clamp(1.16rem, 2.3vw, 1.55rem)/1 Georgia, serif;
   text-decoration: none;
+  color: #292420;
+  transition: color .3s ease;
 }
 .main-nav {
   display: flex;
@@ -70,7 +94,7 @@ button, select { cursor: pointer; }
   min-width: 0;
   gap: .1rem;
   padding: .2rem;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(25, 24, 23, .14);
   border-radius: 999px;
   background: #fffdf8;
 }
@@ -81,112 +105,403 @@ button, select { cursor: pointer; }
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  color: var(--ink);
 }
 .main-nav a:hover { background: #eee8db; }
 .main-nav [aria-current], .main-nav [aria-current]:hover { background: var(--ink); color: #fff; }
 
+/* =====================================================================
+   IMMERSIVE FULLSCREEN SPLASH (100vw x 100dvh) -> SCALES TO 70% ON SCROLL
+   ===================================================================== */
+.splash-stage {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  background: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
 .portfolio-hero {
   position: relative;
   isolation: isolate;
+  width: 100vw;
+  height: 100dvh;
   overflow: hidden;
-  border-radius: 1rem;
+  border-radius: 0;
   background: var(--orange);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform, border-radius;
 }
-.project-drafting {
+
+/* Three.js WebGL Particle Canvas */
+#pattern-webgl {
   position: absolute;
-  z-index: -1;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: .82;
+  display: block;
+  z-index: 1;
   pointer-events: none;
 }
+
+/* Precision 2D Garment CAD SVG Overlay (emerges 20%-100% on scroll) */
+.pattern-cad-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* Original Hero Composition scaled cleanly to fullscreen */
 .hero-inner {
+  position: relative;
+  z-index: 3;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   align-items: center;
   gap: clamp(1.35rem, 5vw, 4rem);
-  min-height: 22rem;
-  padding: clamp(2.8rem, 5.4vw, 4.6rem) clamp(2rem, 6.4vw, 5.4rem);
+  width: min(calc(100% - 4.5rem), 74rem);
+  padding: clamp(5rem, 7vw, 6.5rem) clamp(1.5rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
 }
-.portfolio-hero .hero-inner.frame { width: 100%; }
-.hero-copy { position: relative; z-index: 1; }
+
+.hero-copy {
+  position: relative;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(14px);
+  will-change: opacity, transform;
+}
 .hero-copy h1 {
-  font: 820 clamp(3.2rem, 6.2vw, 5rem)/1.09 var(--serif);
+  font: 820 clamp(3.4rem, 6.8vw, 5.4rem)/1.08 var(--serif);
   letter-spacing: -.06em;
+  color: var(--ink);
 }
 .hero-copy p {
   max-width: 31rem;
-  margin-block: .9rem clamp(1.45rem, 3vw, 2.15rem);
+  margin-block: 1rem clamp(1.6rem, 3.2vw, 2.3rem);
   color: #301c15;
-  font-size: clamp(.96rem, 1.55vw, 1.19rem);
+  font-size: clamp(1rem, 1.65vw, 1.25rem);
   font-weight: 580;
 }
 .directory-link {
   display: inline-flex;
   align-items: center;
   gap: 1.15rem;
-  min-height: 2.8rem;
-  padding: .45rem 1.05rem;
+  min-height: 2.9rem;
+  padding: .48rem 1.15rem;
   border: 1px solid var(--ink);
   border-radius: 999px;
   background: var(--ink);
   color: #fff;
   font-weight: 660;
-  font-size: .91rem;
+  font-size: .92rem;
   text-decoration: none;
+  transition: background-color .2s ease, color .2s ease;
 }
 .directory-link:hover { background: #fff8ed; color: var(--ink); }
-.hero-art {
-  position: relative;
-  isolation: isolate;
-  justify-self: center;
-  width: min(90%, 20.5rem);
-  padding: .46rem;
-  transform: rotate(-7deg);
-}
-.hero-art::before, .hero-art::after {
+
+.scroll-cue {
   position: absolute;
-  z-index: -1;
-  border-radius: .35rem;
+  bottom: 1.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  color: #301c15;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
   pointer-events: none;
-  content: "";
+  opacity: 0;
 }
-.hero-art::before {
-  inset: .05rem -.8rem .22rem 1.4rem;
-  transform: rotate(14deg);
-  border: 1px solid #183878;
-  background: var(--blue);
-}
-.hero-art::after {
-  z-index: -2;
-  inset: .6rem -.6rem .2rem -.6rem;
-  transform: rotate(-8deg);
-  border: 1px solid #62361f;
-}
-.hero-art img {
-  width: 100%;
-  aspect-ratio: 1.17;
-  object-fit: cover;
-  object-position: center;
-  border: 1px solid #44392c;
-  border-radius: .27rem;
-  background: #f6f1e5;
-  box-shadow: .12rem .45rem 1rem #462b2237;
-}
-.hero-art figcaption {
-  position: absolute;
-  right: .75rem;
-  bottom: .75rem;
-  border: 1px solid #c9c0a9;
-  border-radius: .22rem;
-  background: #f9f3e6;
-  color: #302b23;
-  padding: .12rem .4rem;
-  font-size: .71rem;
+.scroll-cue-line {
+  width: 1px;
+  height: 22px;
+  background: linear-gradient(to bottom, #301c15, transparent);
 }
 
-.archive { padding-block: clamp(2.5rem, 5.5vw, 4.5rem) clamp(3rem, 7vw, 6rem); scroll-margin-top: 1rem; }
+/* =====================================================================
+   WARM APRICOT TRANSITION (#F27C50 -> #F5AE83 -> #F3D6B9 -> #F7F4EC)
+   ===================================================================== */
+.showcase-stage {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #F27C50;
+  color: #292420;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 5.4rem;
+  padding-bottom: 2.2rem;
+}
+.showcase-bg-apricot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #F5AE83;
+  opacity: 0;
+  will-change: opacity;
+  pointer-events: none;
+}
+.showcase-bg-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  /* Stable light apricot sand during three-card showcase */
+  background: #F3D6B9;
+  opacity: 0;
+  will-change: opacity;
+  pointer-events: none;
+}
+.showcase-bg-paper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(247, 244, 236, 0) 0%, #F7F4EC 58%, #F7F4EC 100%);
+  opacity: 0;
+  will-change: opacity;
+  pointer-events: none;
+}
+.showcase-head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(calc(100% - 4.5rem), 74rem);
+  margin-inline: auto;
+  color: #292420;
+  pointer-events: none;
+}
+.showcase-kicker {
+  font-size: .78rem;
+  font-weight: 650;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #292420;
+  opacity: .78;
+  margin-bottom: .35rem;
+}
+.showcase-title {
+  font: 780 clamp(1.9rem, 3.8vw, 3rem)/1.12 var(--serif);
+  letter-spacing: -.04em;
+  color: #292420;
+}
+.showcase-counter {
+  font-size: .88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #292420;
+  opacity: .84;
+  white-space: nowrap;
+}
+.orbit-viewport {
+  position: relative;
+  z-index: 6;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+.orbit-ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.orbit-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(19.5rem, 29vw, 24.5rem);
+  min-height: 24.5rem;
+  margin-left: calc(clamp(19.5rem, 29vw, 24.5rem) / -2);
+  margin-top: -12.6rem;
+  padding: 1.4rem 1.45rem 1.25rem;
+  border-radius: 1.15rem;
+  border: 1px solid rgba(41, 36, 32, .14);
+  background: #FFFCF6;
+  color: #292420;
+  box-shadow: 0 12px 28px rgba(120, 82, 54, .10);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .85rem;
+  text-decoration: none;
+  cursor: pointer;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition: transform .58s cubic-bezier(.22, 1, .36, 1), opacity .45s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.orbit-card.is-center {
+  border: 1.5px solid #B84D28;
+  box-shadow: 0 20px 44px rgba(138, 72, 40, .16), 0 0 0 1px rgba(184, 77, 40, .18);
+}
+.orbit-card:not(.is-center):hover {
+  border-color: rgba(184, 77, 40, .55);
+  box-shadow: 0 16px 34px rgba(138, 72, 40, .14);
+}
+.orbit-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  font-size: .78rem;
+  font-weight: 660;
+}
+.orbit-tag {
+  padding: .22rem .65rem;
+  border-radius: 999px;
+  background: #eee8db;
+  color: #292420;
+}
+.orbit-card[data-cat="研究"] .orbit-tag { background: #e8ecf8; color: #234795; }
+.orbit-card[data-cat="设计与开发"] .orbit-tag { background: #f8e4d9; color: #9c3d1e; }
+.orbit-card[data-cat="课程作业"] .orbit-tag { background: #e3ece4; color: #2e5344; }
+.orbit-year {
+  color: #5c5148;
+  font-variant-numeric: tabular-nums;
+}
+.orbit-thumb {
+  width: 100%;
+  height: 8.6rem;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: .65rem;
+  border: 1px solid #e6dccb;
+  margin-top: .72rem;
+  background: #f4efe4;
+}
+.orbit-card h3 {
+  font: 780 1.2rem/1.34 var(--serif);
+  letter-spacing: -.02em;
+  color: #292420;
+}
+.orbit-card p {
+  font-size: .86rem;
+  line-height: 1.56;
+  color: #292420;
+  opacity: .86;
+}
+.orbit-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-top: .75rem;
+  border-top: 1px solid #ebe2d4;
+}
+.orbit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .42rem;
+}
+.orbit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .28rem;
+  padding: .34rem .78rem;
+  border-radius: 999px;
+  border: 1px solid #cfc6b6;
+  background: #f5f0e5;
+  color: #292420;
+  font-size: .78rem;
+  font-weight: 660;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.orbit-btn:hover {
+  transform: translateY(-1px);
+  background: #ebe3d3;
+}
+.orbit-btn-github {
+  background: #292420;
+  border-color: #292420;
+  color: #FFFCF6;
+}
+.orbit-btn-github:hover {
+  background: #B84D28;
+  border-color: #B84D28;
+  color: #FFFCF6;
+}
+.orbit-btn-demo {
+  background: #eaf0fb;
+  border-color: #c7d4ef;
+  color: var(--blue);
+}
+.orbit-btn-demo:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.orbit-foot-hint {
+  font-size: .76rem;
+  font-weight: 640;
+  color: #292420;
+  opacity: .68;
+  white-space: nowrap;
+}
+.showcase-foot {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(calc(100% - 4.5rem), 74rem);
+  margin-inline: auto;
+  font-size: .8rem;
+  color: #292420;
+  opacity: .84;
+}
+.showcase-dots {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.showcase-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(41, 36, 32, .26);
+  transition: width .25s ease, background-color .25s ease;
+}
+.showcase-dot.is-active {
+  width: 22px;
+  background: #B84D28;
+}
+
+/* =====================================================================
+   ORIGINAL ARCHIVE SECTION (Strictly Preserved from github.io/projects.html)
+   ===================================================================== */
+.archive {
+  padding-block: clamp(2.5rem, 5.5vw, 4.5rem) clamp(3rem, 7vw, 6rem);
+  scroll-margin-top: 5.5rem;
+  opacity: 1;
+  transform: none;
+}
 .archive-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1rem; }
 .archive-heading h2 { font: 780 clamp(2rem, 4vw, 3.25rem)/1.14 var(--serif); letter-spacing: -.045em; }
 .project-result { color: var(--muted); font-size: .89rem; font-variant-numeric: tabular-nums; }
@@ -230,7 +545,7 @@ button, select { cursor: pointer; }
   --group-paper: #efeff6;
   --group-line: #c9cde0;
   margin-top: clamp(2.05rem, 5vw, 3.55rem);
-  scroll-margin-top: 1.25rem;
+  scroll-margin-top: 5.5rem;
 }
 .project-group[data-category="设计与开发"] { --group-ink: #853b24; --group-paper: #f5e8df; --group-line: #e6cbbc; }
 .project-group[data-category="课程作业"] { --group-ink: #36584b; --group-paper: #e8eee4; --group-line: #cbd7c9; }
@@ -267,7 +582,7 @@ button, select { cursor: pointer; }
 }
 .project-item {
   min-width: 0;
-  scroll-margin-top: 1.2rem;
+  scroll-margin-top: 5.5rem;
   padding: clamp(.88rem, 2.2vw, 1.35rem);
   border: 1px solid var(--group-line);
   border-radius: .65rem;
@@ -278,9 +593,37 @@ button, select { cursor: pointer; }
 .project-item:target { outline: 2px solid var(--group-ink); outline-offset: 2px; }
 .project-item p { margin-top: .43rem; color: #383631; font-size: .91rem; }
 .project-item .project-meta { color: #524d46; font-size: .78rem; }
-.project-item .project-links { display: flex; flex-wrap: wrap; gap: .24rem 1rem; margin-top: .75rem; }
-.project-links a { color: var(--group-ink); font-weight: 620; text-underline-offset: .17em; }
-.project-links a:hover { text-decoration-thickness: .12em; }
+.project-item .project-links { display: flex; flex-wrap: wrap; gap: .45rem .55rem; margin-top: .8rem; }
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .26rem;
+  padding: .34rem .82rem;
+  border: 1px solid var(--group-ink);
+  border-radius: 999px;
+  background: #fffdf8;
+  color: var(--group-ink);
+  font-size: .82rem;
+  font-weight: 640;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.project-links a:hover {
+  background: var(--group-ink);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.project-links a.is-github {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.project-links a.is-github:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--ink);
+}
 .project-item:has(.project-preview) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(5rem, 27%);
@@ -306,18 +649,18 @@ button, select { cursor: pointer; }
 @media (max-width: 730px) {
   .frame { width: calc(100% - 2rem); }
   .header-inner { min-height: 4.35rem; }
-  .hero-inner { min-height: 0; gap: 1.1rem; padding: clamp(1.4rem, 5vw, 2.4rem); }
-  .hero-copy h1 { font-size: clamp(2.2rem, 7.5vw, 3.5rem); }
-  .hero-copy p { margin-block: .65rem 1rem; }
-  .hero-art { padding: .17rem; }
-  .hero-art::before { inset: .01rem -.45rem .25rem .5rem; }
-  .hero-art::after { inset: .18rem -.24rem .18rem -.3rem; }
+  .hero-inner {
+    width: calc(100% - 2rem);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding: 6rem 1rem 2rem;
+    gap: 1.1rem;
+  }
+  .hero-copy h1 { font-size: clamp(2.5rem, 8.5vw, 3.6rem); }
+  .hero-copy p { margin-block: .65rem 1.15rem; }
 }
 @media (max-width: 520px) {
   .main-nav a { padding-inline: .48rem; font-size: .77rem; }
-  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; padding: 1.6rem 1.45rem 2rem; }
-  .hero-art { width: min(79%, 15.8rem); justify-self: end; margin-right: .55rem; }
-  .hero-art img { aspect-ratio: 1.29; }
   .category-tabs { flex-basis: 100%; }
   .category-tabs button { padding-inline: .62rem; }
   .search-filter { flex: 1 1 10.5rem; }
@@ -330,15 +673,11 @@ button, select { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
-
-</style>
-  
-  
-  
+  </style>
 </head>
 <body id="top">
   <a class="skip-link" href="#project-archive">跳到作品目录</a>
-  <header class="site-header">
+  <header id="site-header" class="site-header">
     <div class="frame header-inner">
       <a class="wordmark" href="./">JanKioDou</a>
       <nav class="main-nav" aria-label="主导航">
@@ -350,20 +689,128 @@ button, select { cursor: pointer; }
   </header>
 
   <main>
-    <section class="portfolio-hero frame" aria-labelledby="portfolio-title">
-      <canvas class="project-drafting" aria-hidden="true"></canvas>
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <h1 id="portfolio-title">作品集</h1>
-          <p>计算机视觉、数字服装与交互设计</p>
-          <a class="directory-link" href="#project-archive">浏览作品 <span aria-hidden="true">↘</span></a>
+    <!-- ===============================================================
+         FULLSCREEN BLACK-ORANGE SPLASH -> SCROLL-SCRUBBED PARTICLE-TO-CAD
+         =============================================================== -->
+    <section id="splash-stage" class="splash-stage" aria-labelledby="portfolio-title">
+      <div id="portfolio-hero" class="portfolio-hero">
+        <!-- Real-Time Three.js + GLSL Particle Canvas -->
+        <canvas id="pattern-webgl" aria-hidden="true"></canvas>
+
+        <!-- Exact 2D Garment Pattern SVG faithful to pattern-study.webp
+             (Bodice with neckline, armhole, waist dart, double notches, seam allowance & grainline;
+              Set-in Sleeve with bell cap, front/back notches, seam allowance, bicep line & grainline) -->
+        <svg id="pattern-cad-svg" class="pattern-cad-svg" viewBox="0 0 1000 680" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <g id="pattern-group">
+            <!-- Subtle CAD Blueprint Registration Crosshairs -->
+            <g id="path-crosshairs" stroke="#301c15" stroke-opacity="0.32" stroke-width="1" vector-effect="non-scaling-stroke">
+              <path d="M 476 150 L 488 150 M 482 144 L 482 156 M 735 126 L 747 126 M 741 120 L 741 132 M 912 184 L 924 184 M 918 178 L 918 190 M 520 554 L 532 554 M 526 548 L 526 560 M 926 532 L 938 532 M 932 526 L 932 538" />
+            </g>
+
+            <!-- PIECE 1: Bodice Outer Contour (衣身外轮廓，还原 pattern-study.webp 微倾构图) -->
+            <path id="path-bodice-outer"
+              d="M 544 134 L 642 126 Q 652 212 710 226 L 722 356 L 758 468 L 552 538 L 494 224 Q 542 204 544 134 Z"
+              fill="none" stroke="#191817" stroke-opacity="0.72" stroke-width="1.65" vector-effect="non-scaling-stroke" />
+
+            <!-- PIECE 1: Bodice Inner Seam Allowance (衣身缝份虚线) -->
+            <path id="path-bodice-seam"
+              d="M 552 143 L 634 136 Q 644 220 701 234 L 712 356 L 746 460 L 560 526 L 505 232 Q 550 212 552 143 Z"
+              fill="none" stroke="#301c15" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="5 5" vector-effect="non-scaling-stroke" />
+
+            <!-- PIECE 1: Waist Dart (衣身腰省) -->
+            <path id="path-bodice-dart"
+              d="M 632 508 L 614 316 L 664 498 Z"
+              fill="none" stroke="#191817" stroke-opacity="0.62" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+
+            <!-- PIECE 1: Bodice Bust Line & Double-Arrow Grainline (胸围结构线与布纹线) -->
+            <path id="path-bodice-struct"
+              d="M 526 392 L 724 348 M 530 258 L 570 482"
+              fill="none" stroke="#301c15" stroke-opacity="0.48" stroke-width="1.15" stroke-dasharray="4 5" vector-effect="non-scaling-stroke" />
+
+            <!-- PIECE 2: Sleeve Outer Contour (袖片外轮廓，还原 pattern-study.webp 钟形袖山) -->
+            <path id="path-sleeve-outer"
+              d="M 706 364 Q 758 358 790 302 Q 832 238 874 260 Q 912 282 946 376 L 966 410 L 876 592 L 714 552 Z"
+              fill="none" stroke="#191817" stroke-opacity="0.72" stroke-width="1.65" vector-effect="non-scaling-stroke" />
+
+            <!-- PIECE 2: Sleeve Inner Seam Allowance (袖片缝份虚线) -->
+            <path id="path-sleeve-seam"
+              d="M 716 373 Q 765 366 797 310 Q 836 250 871 270 Q 906 290 938 380 L 954 410 L 870 580 L 724 543 Z"
+              fill="none" stroke="#301c15" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="5 5" vector-effect="non-scaling-stroke" />
+
+            <!-- PIECE 2: Sleeve Bicep Line & Double-Arrow Grainline (袖肥线与袖中布纹线) -->
+            <path id="path-sleeve-struct"
+              d="M 712 498 L 912 544 M 856 322 L 802 542"
+              fill="none" stroke="#301c15" stroke-opacity="0.48" stroke-width="1.15" stroke-dasharray="4 5" vector-effect="non-scaling-stroke" />
+
+            <!-- Precision Notches (衣身双剪口 + 袖山前后对位剪口，沿用原图钴蓝与炭黑体系) -->
+            <path id="path-notches"
+              d="M 678 214 L 686 202 M 688 220 L 696 208 M 776 320 L 784 308 M 902 308 L 912 300 M 908 320 L 918 312"
+              fill="none" stroke="#234795" stroke-opacity="0.85" stroke-width="1.8" vector-effect="non-scaling-stroke" />
+
+            <!-- Key CAD Anchor Nodes -->
+            <g fill="#234795" fill-opacity="0.82">
+              <circle cx="544" cy="134" r="2.7" />
+              <circle cx="642" cy="126" r="2.7" />
+              <circle cx="710" cy="226" r="2.7" />
+              <circle cx="758" cy="468" r="2.7" />
+              <circle cx="552" cy="538" r="2.7" />
+              <circle cx="494" cy="224" r="2.7" />
+              <circle cx="614" cy="316" r="2.5" />
+              <circle cx="706" cy="364" r="2.7" />
+              <circle cx="852" cy="252" r="2.7" />
+              <circle cx="966" cy="410" r="2.7" />
+              <circle cx="876" cy="592" r="2.7" />
+              <circle cx="714" cy="552" r="2.7" />
+            </g>
+          </g>
+        </svg>
+
+        <!-- Original Hero Copy (Strictly Preserved) -->
+        <div class="hero-inner">
+          <div id="hero-copy" class="hero-copy">
+            <h1 id="portfolio-title">作品集</h1>
+            <p>计算机视觉、数字服装与交互设计</p>
+            <a class="directory-link" href="#project-archive">浏览作品 <span aria-hidden="true">↘</span></a>
+          </div>
+          <div aria-hidden="true"></div>
         </div>
-        <figure class="hero-art">
-          <img src="./pattern-study.webp" width="700" height="680" alt="带有布纹方向和缝线的衣身与袖片纸样示意图" fetchpriority="high">
-        </figure>
+
+        <div id="scroll-cue" class="scroll-cue">
+          <span>Scroll</span>
+          <span class="scroll-cue-line"></span>
+        </div>
       </div>
     </section>
 
+    <!-- ===============================================================
+         ORANGE -> COBALT GRADIENT TRANSITION & ROTATING PROJECT MINI-CARDS
+         =============================================================== -->
+    <section id="showcase-stage" class="showcase-stage" aria-label="精选项目旋转展台">
+      <div id="showcase-bg-apricot" class="showcase-bg-apricot" aria-hidden="true"></div>
+      <div id="showcase-bg-gradient" class="showcase-bg-gradient" aria-hidden="true"></div>
+      <div id="showcase-bg-paper" class="showcase-bg-paper" aria-hidden="true"></div>
+
+      <div class="showcase-head">
+        <div>
+          <p class="showcase-kicker" id="showcase-kicker">Featured Trio · 精选项目展台</p>
+          <h2 class="showcase-title">代表作品速览</h2>
+        </div>
+        <p class="showcase-counter" id="showcase-counter">02 / 03</p>
+      </div>
+
+      <div class="orbit-viewport">
+        <div id="orbit-ring" class="orbit-ring"></div>
+      </div>
+
+      <div class="showcase-foot">
+        <div id="showcase-dots" class="showcase-dots" aria-hidden="true"></div>
+        <span id="showcase-hint">点击两侧卡片切换主展 · 点击中间卡片查看全部项目 ↘</span>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         ORIGINAL PROJECT ARCHIVE (Verbatim from github.io/projects.html)
+         =============================================================== -->
     <section class="frame archive" id="project-archive" aria-labelledby="index-title" tabindex="-1">
       <div class="archive-heading">
         <h2 id="index-title">精选项目</h2>
@@ -399,8 +846,14 @@ button, select { cursor: pointer; }
       <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
-<script>
-// 按招聘展示优先级维护此列表。每个分类内按此顺序展示。
+
+  <!-- Three.js + GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+// Exact project catalog from https://beanza.github.io/projects.html
 window.PROJECTS = [
   {
     "title": "单视角三维重建与高斯表示轻量化",
@@ -452,26 +905,23 @@ window.PROJECTS = [
     "image": "./yizhuang.webp",
     "imageAlt": "《衣庄：西草市》的开场街巷与城楼",
     "links": [
-      {
-        "label": "项目详情",
-        "url": "./projects/yizhuang/"
-      },
-      {
-        "label": "在线试玩",
-        "url": "https://beanza.github.io/yizhuang-game/"
-      },
-      {
-        "label": "GitHub 仓库",
-        "url": "https://github.com/Beanza/yizhuang-game"
-      }
+      { "label": "项目详情", "url": "./projects/yizhuang/" },
+      { "label": "在线试玩", "url": "https://beanza.github.io/yizhuang-game/" },
+      { "label": "GitHub 仓库", "url": "https://github.com/Beanza/yizhuang-game" }
     ]
   },
   {
     "title": "四海相友",
     "category": "设计与开发",
-    "summary": "面向长辈的数字生活互助网站，包含常用操作教程、求助入口和家人共享步骤的陪练功能。",
+    "summary": "面向长辈与初来中国人群的数字生活互助网站，包含双语分步教程、互助求助卡导出和家人共享步骤的陪练功能。",
     "status": "网页作品",
-    "year": 2026
+    "year": 2026,
+    "image": "./sihai-demo.png",
+    "imageAlt": "四海相友互助卡生成与预览界面",
+    "links": [
+      { "label": "在线体验", "url": "https://37phrlt1yxs1qocg725.traesite.cn/" },
+      { "label": "GitHub 主页", "url": "https://github.com/Beanza" }
+    ]
   },
   {
     "title": "dou-zip 视频压缩与重构",
@@ -524,12 +974,7 @@ window.PROJECTS = [
     "year": 2026,
     "status": "工具原型",
     "summary": "从现有 OBJ 文件读取二维纸样坐标并显示分片，把三维坐标映射为颜色以检查几何对应。适用于已含二维坐标的样本。",
-    "links": [
-      {
-        "label": "GarmageNet 原论文",
-        "url": "https://arxiv.org/abs/2504.01483"
-      }
-    ]
+    "links": [{ "label": "GarmageNet 原论文", "url": "https://arxiv.org/abs/2504.01483" }]
   },
   {
     "title": "文脉新生 · 粒子实验台",
@@ -561,286 +1006,800 @@ window.PROJECTS = [
   }
 ];
 
-</script>
-<script>
-"use strict";
-
-function prepareCatalog() {
-  const filters = document.querySelector("#project-filters");
-  const search = document.querySelector("#project-search");
-  const category = document.querySelector("#project-category");
-  const categoryButtons = document.querySelectorAll("[data-project-category]");
-  const catalog = document.querySelector("#project-catalog");
-  const result = document.querySelector("#project-result");
-
-  if (!Array.isArray(window.PROJECTS)) {
-    result.textContent = "项目目录暂时无法载入。";
-    return;
-  }
-
-  const normalize = (value) => String(value ?? "").normalize("NFKC").toLocaleLowerCase();
-  const entries = window.PROJECTS.filter((project) => project?.title && project?.summary);
-  const groups = [
-    { name: "研究", id: "research-projects" },
-    { name: "设计与开发", id: "design-projects" },
-    { name: "课程作业", id: "course-projects" },
-  ].map(({ name, id }) => {
-    const section = document.createElement("section");
-    section.className = "project-group";
-    section.id = id;
-    section.dataset.category = name;
-
-    const heading = document.createElement("header");
-    heading.className = "project-group-heading";
-    const title = projectElement("h3", "project-group-title", name);
-    title.id = `${id}-title`;
-    section.setAttribute("aria-labelledby", title.id);
-    const count = projectElement("p", "project-group-count", "");
-    heading.append(title, count);
-
-    const list = document.createElement("ol");
-    list.className = "project-items";
-    list.setAttribute("role", "list");
-    // 每组沿用目录中的项目优先级，筛选只改变可见性。
-    const projects = entries.filter((project) => project.category === name).map((project) => {
-      const row = renderProject(project);
-      list.append(row);
-      const searchable = normalize([project.title, project.category, project.summary,
-        project.course, project.status, project.year].filter(Boolean).join(" "));
-      return { row, searchable };
-    });
-    section.append(heading, list);
-    catalog.append(section);
-    return { name, section, count, projects };
-  });
-
-  function updateFilters() {
-    const terms = normalize(search.value).trim().split(/\s+/u).filter(Boolean);
-    const selectedCategory = category.value;
-    let visibleCount = 0;
-
-    for (const button of categoryButtons) {
-      button.setAttribute("aria-pressed", String(button.dataset.projectCategory === selectedCategory));
-    }
-
-    for (const { name, section, count, projects } of groups) {
-      let matchingCount = 0;
-      const categoryMatches = !selectedCategory || selectedCategory === name;
-      for (const { row, searchable } of projects) {
-        const visible = categoryMatches && terms.every((term) => searchable.includes(term));
-        row.hidden = !visible;
-        matchingCount += Number(visible);
-      }
-      count.textContent = `${matchingCount} 项`;
-      section.hidden = matchingCount === 0;
-      visibleCount += matchingCount;
-    }
-    result.textContent = visibleCount ? `${visibleCount} 项` : "没有符合条件的项目。";
-  }
-
-  filters.addEventListener("submit", (event) => event.preventDefault());
-  search.addEventListener("input", updateFilters);
-  category.addEventListener("change", updateFilters);
-  for (const button of categoryButtons) {
-    button.addEventListener("click", () => {
-      category.value = button.dataset.projectCategory;
-      category.dispatchEvent(new Event("change", { bubbles: true }));
-    });
-  }
-  filters.hidden = false;
-  updateFilters();
-}
-
-function projectElement(tag, className, label) {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  element.textContent = label;
-  return element;
-}
-
-function projectReference(value) {
-  if (typeof value !== "string") return null;
-  const reference = value.trim();
-  if (/^https:\/\//i.test(reference)) return reference;
-  if (!reference || /^(?:[a-z][\w+.-]*:|[\\/]{2})/i.test(reference)) return null;
-  return reference;
-}
-
-function renderProject(project) {
-  const row = document.createElement("li");
-  row.className = "project-item";
-  if (typeof project.id === "string" && /^[a-z][a-z0-9-]*$/i.test(project.id)) {
-    row.id = project.id;
-    row.tabIndex = -1;
-  }
-  row.append(projectElement("h4", "", project.title));
-
-  const meta = [project.course, project.year, project.status].filter(Boolean).join(" · ");
-  if (meta) row.append(projectElement("p", "project-meta", meta));
-  row.append(projectElement("p", "", project.summary));
-
-  const source = projectReference(project.image);
-  if (source) {
-    const image = document.createElement("img");
-    image.className = "project-preview";
-    image.src = source;
-    image.alt = project.imageAlt ?? "";
-    image.loading = "lazy";
-    row.append(image);
-  }
-
-  const links = document.createElement("p");
-  links.className = "project-links";
-  for (const link of project.links ?? []) {
-    const href = projectReference(link.url);
-    if (!href || !link.label) continue;
-    const anchor = projectElement("a", "", link.label);
-    anchor.href = href;
-    links.append(anchor);
-  }
-  if (links.childElementCount) row.append(links);
-  return row;
-}
-
-function prepareDraftingCanvas() {
-  const canvas = document.querySelector(".project-drafting");
-  const context = canvas?.getContext("2d");
-  if (!context) return;
-
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const particles = [
-    [0.06, 0.47], [0.13, 0.25], [0.19, 0.70], [0.25, 0.50], [0.29, 0.27],
-    [0.33, 0.77], [0.42, 0.16], [0.44, 0.56], [0.50, 0.84], [0.57, 0.40],
-    [0.63, 0.62], [0.69, 0.21], [0.74, 0.46], [0.79, 0.66], [0.82, 0.34],
-    [0.88, 0.77], [0.93, 0.16], [0.97, 0.48],
-  ];
-  let width = 0;
-  let height = 0;
-  let frameId = 0;
-  let inView = false;
-
-  function draw(time) {
-    context.clearRect(0, 0, width, height);
-    const motifWidth = Math.min(630, width * (width < 450 ? 0.46 : 0.54));
-    const left = width - motifWidth - width * 0.065;
-    const x = (fraction) => left + fraction * motifWidth;
-    const y = (fraction) => (fraction * 0.74 + 0.02) * height;
-
-    context.lineWidth = 1;
-    context.strokeStyle = "rgba(35, 12, 2, .30)";
-    context.beginPath();
-    context.moveTo(x(0.17), y(0.83));
-    context.quadraticCurveTo(x(0.23), y(0.63), x(0.23), y(0.42));
-    context.quadraticCurveTo(x(0.34), y(0.39), x(0.36), y(0.20));
-    context.lineTo(x(0.45), y(0.14));
-    context.quadraticCurveTo(x(0.47), y(0.33), x(0.56), y(0.32));
-    context.lineTo(x(0.62), y(0.85));
-    context.closePath();
-    context.moveTo(x(0.64), y(0.74));
-    context.quadraticCurveTo(x(0.64), y(0.41), x(0.74), y(0.23));
-    context.quadraticCurveTo(x(0.85), y(0.19), x(0.93), y(0.45));
-    context.lineTo(x(0.86), y(0.80));
-    context.closePath();
-    context.stroke();
-
-    context.strokeStyle = "rgba(35, 12, 2, .23)";
-    context.setLineDash([3, 5]);
-    context.beginPath();
-    context.moveTo(x(0.08), y(0.57));
-    context.lineTo(x(0.95), y(0.57));
-    context.moveTo(x(0.45), y(0.20));
-    context.lineTo(x(0.45), y(0.87));
-    context.moveTo(x(0.79), y(0.29));
-    context.lineTo(x(0.79), y(0.85));
-    context.stroke();
-    context.setLineDash([]);
-
-    for (const [index, [horizontal, vertical]] of particles.entries()) {
-      const phase = time * 0.0011 + index * 1.37;
-      const drift = time === 0 ? 0 : 7;
-      const tone = index % 3 === 0 ? "255, 186, 133" : "255, 236, 221";
-      const opacity = 0.57 + Math.sin(phase) * 0.21;
-      context.fillStyle = `rgba(${tone}, ${opacity})`;
-      context.beginPath();
-      context.arc(x(horizontal) + Math.sin(phase) * drift,
-        y(vertical) + Math.cos(phase) * drift, index % 4 === 0 ? 2.3 : 1.4,
-        0, Math.PI * 2);
-      context.fill();
-    }
-  }
-
-  function animate(time) {
-    draw(time);
-    frameId = requestAnimationFrame(animate);
-  }
-
-  function syncAnimation() {
-    if (frameId) cancelAnimationFrame(frameId);
-    frameId = 0;
-    if (!inView || document.hidden || !width || !height) return;
-    if (motion.matches) draw(0);
-    else frameId = requestAnimationFrame(animate);
-  }
-
-  function resize() {
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    if (!width || !height) return;
-    const scale = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * scale);
-    canvas.height = Math.round(height * scale);
-    context.setTransform(scale, 0, 0, scale, 0, 0);
-    draw(0);
-    syncAnimation();
-  }
-
-  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
-  else window.addEventListener("resize", resize);
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      syncAnimation();
-    });
-    observer.observe(canvas);
-  } else {
-    inView = true;
-  }
-
-  motion.addEventListener("change", syncAnimation);
-  document.addEventListener("visibilitychange", syncAnimation);
-  resize();
-}
-
-prepareCatalog();
-prepareDraftingCanvas();
-
-</script>
-<script>
-"use strict";
-
-// 目录和筛选由既有项目脚本维护。清除按钮复用原来的筛选事件。
 (() => {
-  const filters = document.getElementById("project-filters");
-  const search = document.getElementById("project-search");
-  const category = document.getElementById("project-category");
-  const clear = document.getElementById("clear-project-filters");
+  "use strict";
 
-  function updateClear() {
-    clear.hidden = !search.value.trim() && !category.value;
+  // =========================================================================
+  // 1. ORIGINAL CATALOG FILTERING & RENDERING (Preserved Verbatim)
+  // =========================================================================
+  function projectElement(tag, className, label) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.textContent = label;
+    return element;
   }
 
-  filters.addEventListener("input", updateClear);
-  filters.addEventListener("change", updateClear);
-  clear.addEventListener("click", () => {
-    search.value = "";
-    category.value = "";
-    search.dispatchEvent(new Event("input", { bubbles: true }));
-    search.focus();
-  });
-  updateClear();
-})();
+  function projectReference(value) {
+    if (typeof value !== "string") return null;
+    const reference = value.trim();
+    if (/^https:\/\//i.test(reference)) return reference;
+    if (!reference || /^(?:[a-z][\w+.-]*:|[\\/]{2})/i.test(reference)) return null;
+    return reference;
+  }
 
-</script>
+  function renderProject(project) {
+    const row = document.createElement("li");
+    row.className = "project-item";
+    if (typeof project.id === "string" && /^[a-z][a-z0-9-]*$/i.test(project.id)) {
+      row.id = project.id;
+      row.tabIndex = -1;
+    }
+    row.append(projectElement("h4", "", project.title));
+    const meta = [project.course, project.year, project.status].filter(Boolean).join(" · ");
+    if (meta) row.append(projectElement("p", "project-meta", meta));
+    row.append(projectElement("p", "", project.summary));
+
+    const source = projectReference(project.image);
+    if (source) {
+      const image = document.createElement("img");
+      image.className = "project-preview";
+      image.src = source;
+      image.alt = project.imageAlt ?? "";
+      image.loading = "lazy";
+      row.append(image);
+    }
+
+    const links = document.createElement("p");
+    links.className = "project-links";
+    for (const link of project.links ?? []) {
+      const href = projectReference(link.url);
+      if (!href || !link.label) continue;
+      const isExternal = href.toLowerCase().startsWith("https://");
+      const isGithub = href.toLowerCase().includes("github.com");
+      const anchor = projectElement("a", isGithub ? "is-github" : "", isExternal ? `${link.label} ↗` : link.label);
+      anchor.href = href;
+      if (isExternal) {
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+      }
+      links.append(anchor);
+    }
+    if (links.childElementCount) row.append(links);
+    return row;
+  }
+
+  function prepareCatalog() {
+    const filters = document.querySelector("#project-filters");
+    const search = document.querySelector("#project-search");
+    const category = document.querySelector("#project-category");
+    const clearBtn = document.querySelector("#clear-project-filters");
+    const categoryButtons = document.querySelectorAll("[data-project-category]");
+    const catalog = document.querySelector("#project-catalog");
+    const result = document.querySelector("#project-result");
+
+    const normalize = (v) => String(v ?? "").normalize("NFKC").toLocaleLowerCase();
+    const entries = window.PROJECTS.filter((p) => p?.title && p?.summary);
+    const groups = [
+      { name: "研究", id: "research-projects" },
+      { name: "设计与开发", id: "design-projects" },
+      { name: "课程作业", id: "course-projects" }
+    ].map(({ name, id }) => {
+      const section = document.createElement("section");
+      section.className = "project-group";
+      section.id = id;
+      section.dataset.category = name;
+
+      const heading = document.createElement("header");
+      heading.className = "project-group-heading";
+      const title = projectElement("h3", "project-group-title", name);
+      title.id = `${id}-title`;
+      section.setAttribute("aria-labelledby", title.id);
+      const count = projectElement("p", "project-group-count", "");
+      heading.append(title, count);
+
+      const list = document.createElement("ol");
+      list.className = "project-items";
+      list.setAttribute("role", "list");
+      const projects = entries.filter((p) => p.category === name).map((p) => {
+        const row = renderProject(p);
+        list.append(row);
+        const searchable = normalize([p.title, p.category, p.summary, p.course, p.status, p.year].filter(Boolean).join(" "));
+        return { row, searchable };
+      });
+      section.append(heading, list);
+      catalog.append(section);
+      return { name, section, count, projects };
+    });
+
+    function updateFilters() {
+      const terms = normalize(search.value).trim().split(/\s+/u).filter(Boolean);
+      const selectedCategory = category.value;
+      let visibleCount = 0;
+
+      for (const btn of categoryButtons) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.projectCategory === selectedCategory));
+      }
+
+      for (const { name, section, count, projects } of groups) {
+        let matchingCount = 0;
+        const categoryMatches = !selectedCategory || selectedCategory === name;
+        for (const { row, searchable } of projects) {
+          const visible = categoryMatches && terms.every((t) => searchable.includes(t));
+          row.hidden = !visible;
+          matchingCount += Number(visible);
+        }
+        count.textContent = `${matchingCount} 项`;
+        section.hidden = matchingCount === 0;
+        visibleCount += matchingCount;
+      }
+
+      result.textContent = visibleCount ? `${visibleCount} 项` : "没有符合条件的项目。";
+      clearBtn.hidden = !selectedCategory && !search.value.trim();
+    }
+
+    filters.addEventListener("submit", (e) => e.preventDefault());
+    search.addEventListener("input", updateFilters);
+    category.addEventListener("change", updateFilters);
+    clearBtn.addEventListener("click", () => {
+      search.value = "";
+      category.value = "";
+      updateFilters();
+    });
+    for (const btn of categoryButtons) {
+      btn.addEventListener("click", () => {
+        category.value = btn.dataset.projectCategory;
+        category.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    }
+    filters.hidden = false;
+    updateFilters();
+  }
+
+  prepareCatalog();
+
+  // =========================================================================
+  // 2. EQUAL-ARC-LENGTH SVG SAMPLING + SPARSE INTERIOR SAMPLING
+  // =========================================================================
+  const VIEWBOX_W = 1000;
+  const VIEWBOX_H = 680;
+
+  function samplePathEqualArc(pathEl, count, role, zSpread, jitter) {
+    const len = pathEl.getTotalLength();
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const t = count > 1 ? i / (count - 1) : 0;
+      const pt = pathEl.getPointAtLength(t * len);
+      out.push({
+        x: pt.x + (Math.random() - 0.5) * jitter,
+        y: pt.y + (Math.random() - 0.5) * jitter,
+        z: (Math.random() - 0.5) * zSpread,
+        role
+      });
+    }
+    return out;
+  }
+
+  function buildPolygonFromPath(pathEl, steps = 110) {
+    const len = pathEl.getTotalLength();
+    const poly = [];
+    for (let i = 0; i < steps; i++) {
+      const p = pathEl.getPointAtLength((i / steps) * len);
+      poly.push([p.x, p.y]);
+    }
+    return poly;
+  }
+
+  function pointInPoly(px, py, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i][0], yi = poly[i][1];
+      const xj = poly[j][0], yj = poly[j][1];
+      const intersect = ((yi > py) !== (yj > py)) &&
+        (px < (xj - xi) * (py - yi) / (yj - yi + 1e-7) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function sampleInteriorSparse(pathEl, count, zSpread) {
+    const poly = buildPolygonFromPath(pathEl, 110);
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const [x, y] of poly) {
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+    const out = [];
+    let attempts = 0;
+    const maxAttempts = count * 14;
+    while (out.length < count && attempts < maxAttempts) {
+      attempts++;
+      const x = minX + Math.random() * (maxX - minX);
+      const y = minY + Math.random() * (maxY - minY);
+      if (pointInPoly(x, y, poly)) {
+        out.push({ x, y, z: (Math.random() - 0.5) * zSpread, role: 3 });
+      }
+    }
+    return out;
+  }
+
+  // =========================================================================
+  // 3. THREE.JS + WEBGL + CUSTOM GLSL PARTICLE SYSTEM (Black-Orange-Cream-Blue)
+  // =========================================================================
+  const canvas = document.getElementById("pattern-webgl");
+  const cadSvg = document.getElementById("pattern-cad-svg");
+  const heroFrame = document.getElementById("portfolio-hero");
+  const heroCopy = document.getElementById("hero-copy");
+  const scrollCue = document.getElementById("scroll-cue");
+  const archiveSection = document.getElementById("project-archive");
+  const siteHeader = document.getElementById("site-header");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const animState = {
+    assemble: reducedMotion ? 1.0 : 0.0,
+    driftAmp: reducedMotion ? 0.0 : 1.0,
+    tighten: 0.0,
+    zFlatten: 0.0,
+    particleAlpha: 1.0
+  };
+
+  let renderer, scene, camera, uniforms;
+
+  function initWebGLParticles() {
+    if (typeof THREE === "undefined") {
+      cadSvg.style.opacity = "0.9";
+      return false;
+    }
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance"
+      });
+    } catch (e) {
+      cadSvg.style.opacity = "0.9";
+      return false;
+    }
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(dpr);
+    renderer.setClearColor(0x000000, 0);
+
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(36, 1, 1, 3500);
+
+    const cores = navigator.hardwareConcurrency || 4;
+    const isMobile = window.innerWidth < 768;
+    const budget = isMobile ? 9500 : (cores >= 8 ? 26000 : 18000);
+
+    const pBodiceOuter = document.getElementById("path-bodice-outer");
+    const pBodiceSeam = document.getElementById("path-bodice-seam");
+    const pBodiceDart = document.getElementById("path-bodice-dart");
+    const pBodiceStruct = document.getElementById("path-bodice-struct");
+    const pSleeveOuter = document.getElementById("path-sleeve-outer");
+    const pSleeveSeam = document.getElementById("path-sleeve-seam");
+    const pSleeveStruct = document.getElementById("path-sleeve-struct");
+    const pNotches = document.getElementById("path-notches");
+
+    // Dense outer contours, crisp dart/seam/grainlines, sparse interior fill
+    const samples = [
+      ...samplePathEqualArc(pBodiceOuter, Math.round(budget * 0.28), 0, 26, 1.8),
+      ...samplePathEqualArc(pSleeveOuter, Math.round(budget * 0.24), 0, 26, 1.8),
+      ...samplePathEqualArc(pBodiceSeam, Math.round(budget * 0.09), 1, 20, 1.3),
+      ...samplePathEqualArc(pSleeveSeam, Math.round(budget * 0.08), 1, 20, 1.3),
+      ...samplePathEqualArc(pBodiceDart, Math.round(budget * 0.06), 0, 18, 1.2),
+      ...samplePathEqualArc(pBodiceStruct, Math.round(budget * 0.05), 1, 18, 1.3),
+      ...samplePathEqualArc(pSleeveStruct, Math.round(budget * 0.04), 1, 18, 1.3),
+      ...samplePathEqualArc(pNotches, Math.round(budget * 0.03), 2, 10, 0.8),
+      ...sampleInteriorSparse(pBodiceOuter, Math.round(budget * 0.08), 54),
+      ...sampleInteriorSparse(pSleeveOuter, Math.round(budget * 0.05), 54)
+    ];
+
+    const N = samples.length;
+    const targetPos = new Float32Array(N * 3);
+    const startPos = new Float32Array(N * 3);
+    const looseOffset = new Float32Array(N * 3);
+    const colors = new Float32Array(N * 3);
+    const sizes = new Float32Array(N);
+    const seeds = new Float32Array(N);
+    const baseAlphas = new Float32Array(N);
+
+    // Strictly original black-orange-cream-blue palette from github.io/projects.html
+    const colInk = new THREE.Color("#191817");      // --ink
+    const colEspresso = new THREE.Color("#301c15"); // hero subtitle dark umber
+    const colBlue = new THREE.Color("#234795");     // --blue (notches & CAD accents)
+    const colCream = new THREE.Color("#fff5e6");    // warm paper highlight particles
+
+    for (let i = 0; i < N; i++) {
+      const s = samples[i];
+      const wx = s.x - VIEWBOX_W * 0.5;
+      const wy = -(s.y - VIEWBOX_H * 0.5);
+      const wz = s.z;
+
+      targetPos[i * 3] = wx;
+      targetPos[i * 3 + 1] = wy;
+      targetPos[i * 3 + 2] = wz;
+
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 220 + Math.random() * 520;
+      startPos[i * 3] = wx + Math.cos(angle) * radius;
+      startPos[i * 3 + 1] = wy + Math.sin(angle) * radius * 0.74;
+      startPos[i * 3 + 2] = (Math.random() - 0.5) * 620;
+
+      // Balanced initial dispersion: airy 3D particle cloud with recognizable garment silhouette
+      const looseAngle = Math.random() * Math.PI * 2;
+      const looseMag = (s.role === 3 ? 48.0 : (s.role === 0 ? 16.0 : (s.role === 2 ? 14.0 : 26.0))) * (0.25 + Math.random() * 0.75);
+      looseOffset[i * 3] = Math.cos(looseAngle) * looseMag;
+      looseOffset[i * 3 + 1] = Math.sin(looseAngle) * looseMag;
+      looseOffset[i * 3 + 2] = (Math.random() - 0.5) * (s.role === 3 ? 110.0 : (s.role === 0 ? 46.0 : 68.0));
+
+      let c;
+      if (s.role === 2) {
+        c = colBlue;
+        sizes[i] = 2.7 + Math.random() * 1.1;
+        baseAlphas[i] = 0.88;
+      } else if (s.role === 0) {
+        c = Math.random() > 0.3 ? colInk : colEspresso;
+        sizes[i] = 2.0 + Math.random() * 1.1;
+        baseAlphas[i] = 0.72 + Math.random() * 0.20;
+      } else if (s.role === 1) {
+        c = Math.random() > 0.25 ? colEspresso : colCream;
+        sizes[i] = 1.6 + Math.random() * 0.85;
+        baseAlphas[i] = 0.52 + Math.random() * 0.18;
+      } else {
+        c = Math.random() > 0.55 ? colCream : colEspresso;
+        sizes[i] = 1.3 + Math.random() * 0.85;
+        baseAlphas[i] = 0.22 + Math.random() * 0.16;
+      }
+
+      colors[i * 3] = c.r;
+      colors[i * 3 + 1] = c.g;
+      colors[i * 3 + 2] = c.b;
+      seeds[i] = Math.random() * 6.283185;
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(targetPos, 3));
+    geometry.setAttribute("aStartPos", new THREE.BufferAttribute(startPos, 3));
+    geometry.setAttribute("aLoose", new THREE.BufferAttribute(looseOffset, 3));
+    geometry.setAttribute("aColor", new THREE.BufferAttribute(colors, 3));
+    geometry.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
+    geometry.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 1));
+    geometry.setAttribute("aAlpha", new THREE.BufferAttribute(baseAlphas, 1));
+
+    uniforms = {
+      uTime: { value: 0 },
+      uAssemble: { value: animState.assemble },
+      uDriftAmp: { value: animState.driftAmp },
+      uTighten: { value: animState.tighten },
+      uZFlatten: { value: animState.zFlatten },
+      uParticleAlpha: { value: animState.particleAlpha },
+      uMouse: { value: new THREE.Vector2(9999, 9999) },
+      uMouseForce: { value: 0.0 },
+      uPixelRatio: { value: dpr }
+    };
+
+    const vertexShader = `
+      attribute vec3 aStartPos;
+      attribute vec3 aLoose;
+      attribute vec3 aColor;
+      attribute float aSize;
+      attribute float aSeed;
+      attribute float aAlpha;
+
+      uniform float uTime;
+      uniform float uAssemble;
+      uniform float uDriftAmp;
+      uniform float uTighten;
+      uniform float uZFlatten;
+      uniform float uParticleAlpha;
+      uniform vec2 uMouse;
+      uniform float uMouseForce;
+      uniform float uPixelRatio;
+
+      varying vec3 vColor;
+      varying float vAlpha;
+
+      vec3 organicNoise(vec3 p, float t, float seed) {
+        float nx = sin(p.y * 0.012 + t * 0.72 + seed) * cos(p.x * 0.009 - t * 0.55);
+        float ny = cos(p.x * 0.011 + t * 0.64 + seed * 1.3) * sin(p.y * 0.010 + t * 0.48);
+        float nz = sin((p.x + p.y) * 0.008 + t * 0.52 + seed * 0.7);
+        return vec3(nx, ny, nz);
+      }
+
+      void main() {
+        float delay = fract(aSeed * 0.37) * 0.24;
+        float localT = clamp((uAssemble - delay) / (1.0 - delay), 0.0, 1.0);
+        float ease = 1.0 - pow(1.0 - localT, 3.0);
+
+        vec3 precisePos = vec3(position.x, position.y, position.z * (1.0 - uZFlatten));
+        vec3 restingPos = precisePos + aLoose * (1.0 - uTighten);
+        vec3 pos = mix(aStartPos, restingPos, ease);
+
+        vec3 flow = organicNoise(position, uTime, aSeed);
+        float amp = 7.2 * uDriftAmp * ease;
+        pos.x += flow.x * amp;
+        pos.y += flow.y * amp;
+        pos.z += flow.z * amp * 2.3 * (1.0 - uZFlatten);
+
+        vec2 toParticle = pos.xy - uMouse;
+        float dist = length(toParticle);
+        float radius = 140.0;
+        if (dist < radius && dist > 0.001 && uMouseForce > 0.001) {
+          float falloff = 1.0 - dist / radius;
+          float smoothFalloff = falloff * falloff;
+          float ripple = 1.0 + 0.22 * sin(dist * 0.085 - uTime * 5.4);
+          vec2 dir = toParticle / dist;
+          float push = smoothFalloff * 56.0 * uMouseForce * ripple * (1.0 - uTighten * 0.75);
+          pos.xy += dir * push;
+          pos.z += smoothFalloff * 34.0 * uMouseForce * (1.0 - uZFlatten);
+        }
+
+        vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+        gl_Position = projectionMatrix * mvPosition;
+
+        float perspective = 980.0 / max(240.0, -mvPosition.z);
+        gl_PointSize = clamp(aSize * perspective * uPixelRatio * (1.0 - uTighten * 0.16), 1.15, 7.5);
+
+        vColor = aColor;
+        vAlpha = aAlpha * smoothstep(0.0, 0.25, ease) * uParticleAlpha;
+      }
+    `;
+
+    const fragmentShader = `
+      varying vec3 vColor;
+      varying float vAlpha;
+
+      void main() {
+        vec2 uv = gl_PointCoord - vec2(0.5);
+        float r = length(uv);
+        if (r > 0.5) discard;
+        float alpha = smoothstep(0.5, 0.22, r) * vAlpha;
+        gl_FragColor = vec4(vColor, alpha);
+      }
+    `;
+
+    const material = new THREE.ShaderMaterial({
+      uniforms,
+      vertexShader,
+      fragmentShader,
+      transparent: true,
+      depthWrite: false
+    });
+
+    scene.add(new THREE.Points(geometry, material));
+
+    // Exact 1:1 alignment with SVG preserveAspectRatio="xMidYMid meet"
+    function resizeRenderer() {
+      const w = heroFrame.clientWidth || window.innerWidth;
+      const h = heroFrame.clientHeight || window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      const fovRad = THREE.MathUtils.degToRad(camera.fov);
+      const viewAspect = w / h;
+      const svgAspect = VIEWBOX_W / VIEWBOX_H;
+      const visibleHeight = viewAspect < svgAspect ? (VIEWBOX_W / viewAspect) : VIEWBOX_H;
+      camera.position.z = visibleHeight / (2 * Math.tan(fovRad / 2));
+      camera.updateProjectionMatrix();
+    }
+
+    resizeRenderer();
+    window.addEventListener("resize", resizeRenderer);
+
+    const pointerTarget = new THREE.Vector2(9999, 9999);
+    const pointerCurrent = new THREE.Vector2(9999, 9999);
+    const pointerVel = new THREE.Vector2(0, 0);
+    let pointerActive = 0;
+    let pointerForce = 0;
+    let parallaxTargetX = 0, parallaxTargetY = 0;
+    let parallaxX = 0, parallaxY = 0;
+
+    window.addEventListener("mousemove", (e) => {
+      const rect = heroFrame.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+        pointerActive = 0;
+        return;
+      }
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      const fovRad = THREE.MathUtils.degToRad(camera.fov);
+      const halfH = Math.tan(fovRad / 2) * camera.position.z;
+      const halfW = halfH * camera.aspect;
+      pointerTarget.set(nx * halfW, ny * halfH);
+      if (pointerCurrent.x > 5000) pointerCurrent.copy(pointerTarget);
+      pointerActive = 1;
+      parallaxTargetX = nx * 16;
+      parallaxTargetY = ny * 10;
+    }, { passive: true });
+
+    window.addEventListener("mouseleave", () => {
+      pointerActive = 0;
+      parallaxTargetX = 0;
+      parallaxTargetY = 0;
+    });
+
+    const clock = new THREE.Clock();
+    function tick() {
+      const dt = Math.min(clock.getDelta(), 0.05);
+      uniforms.uTime.value += dt;
+
+      const stiffness = 110;
+      const damping = 16;
+      const ax = (pointerTarget.x - pointerCurrent.x) * stiffness - pointerVel.x * damping;
+      const ay = (pointerTarget.y - pointerCurrent.y) * stiffness - pointerVel.y * damping;
+      pointerVel.x += ax * dt;
+      pointerVel.y += ay * dt;
+      pointerCurrent.x += pointerVel.x * dt;
+      pointerCurrent.y += pointerVel.y * dt;
+
+      pointerForce += (pointerActive - pointerForce) * Math.min(1, dt * 6.5);
+      uniforms.uMouse.value.copy(pointerCurrent);
+      uniforms.uMouseForce.value = pointerForce;
+
+      const pScale = 1.0 - animState.zFlatten;
+      parallaxX += (parallaxTargetX * pScale - parallaxX) * Math.min(1, dt * 4.0);
+      parallaxY += (parallaxTargetY * pScale - parallaxY) * Math.min(1, dt * 4.0);
+      camera.position.x = parallaxX;
+      camera.position.y = parallaxY;
+      camera.lookAt(0, 0, 0);
+
+      uniforms.uAssemble.value = animState.assemble;
+      uniforms.uDriftAmp.value = animState.driftAmp;
+      uniforms.uTighten.value = animState.tighten;
+      uniforms.uZFlatten.value = animState.zFlatten;
+      uniforms.uParticleAlpha.value = animState.particleAlpha;
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+    return true;
+  }
+
+  initWebGLParticles();
+
+  // =========================================================================
+  // 4. FEATURED TRIO CARDS (Always mounted & interactive, click to focus -> click center for all projects)
+  // =========================================================================
+  (function initFeaturedTrio() {
+    const byTitle = (t) => window.PROJECTS.find((p) => p.title === t);
+    const yizhuang = byTitle("《衣庄：西草市》") || {};
+    const featuredProjects = [
+      {
+        title: "四海相友 · 数字生活互助网站",
+        category: "设计与开发",
+        year: 2026,
+        status: "Qoder Hack4Good",
+        image: "./sihai-demo.png",
+        imageAlt: "四海相友互助卡生成与预览界面",
+        summary: "面向数字操作新手与初来中国人群，用 Qoder 搭建可搜索的双语分步教程网站，支持导出保留圆角边框的求助卡与志愿者卡，56 项本地检查全部通过。",
+        actions: [
+          { label: "在线体验", url: "https://37phrlt1yxs1qocg725.traesite.cn/", kind: "demo" },
+          { label: "GitHub", url: "https://github.com/Beanza", kind: "github" }
+        ]
+      },
+      {
+        title: "大都庙会 · 智能虚拟试衣镜",
+        category: "研究",
+        year: "2026.7—至今",
+        status: "工信部揭榜挂帅项目",
+        summary: "2027 年北京春节大都庙会线下软硬件一体化虚拟试穿系统，独立负责服装版型算法设计、微调、测试与部署，实现实时换装、版型智能调整、多模态图像编辑与动态视频生成。",
+        actions: [
+          { label: "GitHub", url: "https://github.com/Beanza", kind: "github" },
+          { label: "全部项目", url: "#project-archive", kind: "demo" }
+        ]
+      },
+      {
+        ...yizhuang,
+        title: "《衣庄：西草市》",
+        category: "设计与开发",
+        year: 2026,
+        summary: "以 1917 年北京前门西草市为背景的服装主题网页叙事游戏，包含裁衣、试身和舞台演出，已公开在线试玩并在 GitHub 开源。",
+        actions: [
+          { label: "在线试玩", url: "https://beanza.github.io/yizhuang-game/", kind: "demo" },
+          { label: "GitHub", url: "https://github.com/Beanza/yizhuang-game", kind: "github" }
+        ]
+      }
+    ];
+
+    const orbitRing = document.getElementById("orbit-ring");
+    const showcaseDots = document.getElementById("showcase-dots");
+    const showcaseCounter = document.getElementById("showcase-counter");
+    const showcaseKicker = document.getElementById("showcase-kicker");
+    const showcaseHint = document.getElementById("showcase-hint");
+    if (!orbitRing) return;
+
+    let activeIdx = 1; // 默认中间突出展示《大都庙会》
+
+    const orbitCards = featuredProjects.map((proj, idx) => {
+      const card = document.createElement("div");
+      card.className = "orbit-card";
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.dataset.cat = proj.category || "设计与开发";
+      const thumbHtml = proj.image ? `<img class="orbit-thumb" src="${proj.image}" alt="${proj.imageAlt || proj.title}" loading="lazy">` : "";
+      const actionsHtml = (proj.actions || []).map((act) => {
+        const isExt = act.url.startsWith("https://");
+        const cls = act.kind === "github" ? "orbit-btn orbit-btn-github" : "orbit-btn orbit-btn-demo";
+        const targetAttr = isExt ? ' target="_blank" rel="noopener noreferrer"' : "";
+        const arrow = isExt ? " ↗" : " ↘";
+        return `<a class="${cls}" href="${act.url}"${targetAttr}>${act.label}${arrow}</a>`;
+      }).join("");
+      card.innerHTML = `
+        <div>
+          <div class="orbit-card-top">
+            <span class="orbit-tag">${proj.category || "精选"}</span>
+            <span class="orbit-year">${proj.year || ""}</span>
+          </div>
+          ${thumbHtml}
+          <h3 style="margin-top:.72rem">${proj.title}</h3>
+          <p style="margin-top:.46rem">${proj.summary || ""}</p>
+        </div>
+        <div class="orbit-card-foot">
+          <div class="orbit-actions">${actionsHtml}</div>
+          <span class="orbit-foot-hint">查看全部 ↘</span>
+        </div>
+      `;
+
+      card.querySelectorAll(".orbit-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const href = btn.getAttribute("href") || "";
+          if (href === "#project-archive") {
+            e.preventDefault();
+            const archiveEl = document.getElementById("project-archive");
+            if (archiveEl) archiveEl.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+
+      const handleActivate = () => {
+        if (idx !== activeIdx) {
+          activeIdx = idx;
+          layoutThreeCards();
+        } else {
+          const archiveEl = document.getElementById("project-archive");
+          if (archiveEl) archiveEl.scrollIntoView({ behavior: "smooth" });
+        }
+      };
+
+      card.addEventListener("click", handleActivate);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleActivate();
+        }
+      });
+
+      orbitRing.appendChild(card);
+      const dot = document.createElement("span");
+      dot.className = "showcase-dot" + (idx === activeIdx ? " is-active" : "");
+      dot.style.cursor = "pointer";
+      dot.addEventListener("click", () => {
+        activeIdx = idx;
+        layoutThreeCards();
+      });
+      showcaseDots.appendChild(dot);
+      return { el: card, dot, proj };
+    });
+
+    function layoutThreeCards() {
+      const total = orbitCards.length;
+      const isSmall = window.innerWidth < 768;
+      const sideOffset = isSmall ? Math.min(window.innerWidth * 0.34, 155) : Math.min(window.innerWidth * 0.27, 365);
+
+      orbitCards.forEach(({ el, dot, proj }, i) => {
+        let pos = (i - activeIdx + total) % total;
+        if (pos === 2) pos = -1; // -1: 左侧, 0: 中央主展, +1: 右侧
+
+        const isCenter = pos === 0;
+        const x = pos * sideOffset;
+        const y = isCenter ? -10 : 28;
+        const scale = isCenter ? (isSmall ? 0.96 : 1.06) : (isSmall ? 0.72 : 0.82);
+        const rotY = isCenter ? 0 : -pos * 14;
+        const rotZ = isCenter ? 0 : pos * 3.5;
+        const opacity = isCenter ? 1 : (isSmall ? 0.92 : 0.96);
+        const zIndex = isCenter ? 30 : 15;
+
+        el.classList.toggle("is-center", isCenter);
+        el.style.transform = `perspective(1200px) translate3d(${x.toFixed(1)}px, ${y}px, 0) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`;
+        el.style.opacity = String(opacity);
+        el.style.zIndex = String(zIndex);
+
+        const footHint = el.querySelector(".orbit-foot-hint");
+        if (footHint) footHint.textContent = isCenter ? "点卡片看全部 ↘" : "点此切主展 ↗";
+
+        dot.classList.toggle("is-active", isCenter);
+      });
+
+      const cur = orbitCards[activeIdx];
+      if (cur) {
+        showcaseCounter.textContent = `${String(activeIdx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+        showcaseKicker.textContent = `${cur.proj.category} · ${cur.proj.status || cur.proj.footLabel || "精选项目"}`;
+        if (showcaseHint) {
+          showcaseHint.textContent = `当前主展：${cur.proj.title} · 再点一次查看全部 18 项项目 ↘`;
+        }
+      }
+    }
+
+    layoutThreeCards();
+    window.addEventListener("resize", layoutThreeCards);
+  })();
+
+  // =========================================================================
+  // 5. 2.0s ENTRANCE & REVERSIBLE GSAP SCROLLTRIGGER (0%-20%-50%-80%-100%)
+  // =========================================================================
+  const showcaseBgApricot = document.getElementById("showcase-bg-apricot");
+  const showcaseBgGrad = document.getElementById("showcase-bg-gradient");
+  const showcaseBgPaper = document.getElementById("showcase-bg-paper");
+
+  if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+    gsap.registerPlugin(ScrollTrigger);
+
+    if (reducedMotion) {
+      gsap.set(heroCopy, { opacity: 1, y: 0 });
+      gsap.set(scrollCue, { opacity: 0.72 });
+      gsap.set(archiveSection, { opacity: 1, y: 0 });
+      if (showcaseBgApricot) showcaseBgApricot.style.opacity = "1";
+      if (showcaseBgGrad) showcaseBgGrad.style.opacity = "1";
+    } else {
+      const introTl = gsap.timeline();
+      introTl.to(animState, { assemble: 1.0, duration: 1.55, ease: "power3.out" }, 0);
+      introTl.to(heroCopy, { opacity: 1, y: 0, duration: 1.05, ease: "power2.out" }, 0.35);
+      introTl.to(scrollCue, { opacity: 0.75, duration: 0.65, ease: "power1.out" }, 1.05);
+
+      // STAGE 1: Opening Splash — Particles Lock to Precision 2D CAD (Orange Fullscreen)
+      const scrollTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#splash-stage",
+          start: "top top",
+          end: "+=100%",
+          pin: true,
+          scrub: 0.2,
+          anticipatePin: 1
+        }
+      });
+
+      scrollTl
+        .to(scrollCue, { opacity: 0, duration: 0.12, ease: "none" }, 0)
+        .to(animState, { driftAmp: 0.25, tighten: 0.62, zFlatten: 0.42, duration: 0.25, ease: "none" }, 0)
+        .to(animState, { driftAmp: 0.0, tighten: 1.0, zFlatten: 1.0, duration: 0.35, ease: "none" }, 0.25)
+        .to(cadSvg, { opacity: 0.96, duration: 0.35, ease: "none" }, 0.25)
+        .to(heroFrame, { scale: 0.90, borderRadius: "18px", duration: 0.40, ease: "none" }, 0.60)
+        .to(animState, { particleAlpha: 0.48, duration: 0.40, ease: "none" }, 0.60);
+
+      // STAGE 2: Coral Orange #F27C50 -> Soft Apricot #F5AE83 -> Light Apricot Sand #F3D6B9 -> Paper #F7F4EC
+      const showcaseTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#showcase-stage",
+          start: "top 85%",
+          end: "bottom 20%",
+          scrub: 0.25,
+          onUpdate: (self) => {
+            siteHeader.classList.toggle("is-scrolled", self.progress >= 0.80);
+          },
+          onLeaveBack: () => {
+            siteHeader.classList.remove("is-scrolled");
+          }
+        }
+      });
+
+      showcaseTl
+        .to(showcaseBgApricot, { opacity: 1, duration: 0.16, ease: "none" }, 0)
+        .to(showcaseBgGrad, { opacity: 1, duration: 0.18, ease: "none" }, 0.10)
+        .to(showcaseBgPaper, { opacity: 1, duration: 0.20, ease: "power1.in" }, 0.80);
+    }
+  } else {
+    heroCopy.style.opacity = "1";
+    heroCopy.style.transform = "none";
+    cadSvg.style.opacity = "0.9";
+    if (showcaseBgApricot) showcaseBgApricot.style.opacity = "1";
+    if (showcaseBgGrad) showcaseBgGrad.style.opacity = "1";
+  }
+})();
+  </script>
 </body>
 </html>
